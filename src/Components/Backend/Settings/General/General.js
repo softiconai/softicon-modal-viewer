@@ -1,11 +1,11 @@
 import { __ } from '@wordpress/i18n';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { Button, ExternalLink, SelectControl, TextareaControl, TextControl } from '@wordpress/components';
-import { FieldHead, HelpCards, Panel, ToggleRow } from '../../../../vendor/softicon-tools/components/Panels';
+import { Button, ExternalLink, RangeControl, SelectControl, TextareaControl, TextControl } from '@wordpress/components';
+import { FieldHead, HelpCards, Panel, Reset, ToggleRow } from '../../../../vendor/softicon-tools/components/Panels';
 import { helpCards, WEBSITE_URL, WHATS_NEW_URL } from '../../../../utils/options';
 
-const General = ({ attributes, setAttributes, placing, setPlacing, animations }) => {
-	const { url, alt, posterUrl, posterId, cameraControls, autoRotate, interactionPrompt, ar, arLabel, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton } = attributes;
+const General = ({ attributes, setAttributes, placing, setPlacing, animations, variants }) => {
+	const { url, alt, posterUrl, posterId, cameraControls, autoRotate, interactionPrompt, ar, arLabel, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, arQr, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons } = attributes;
 	const set = key => val => setAttributes({ [key]: val });
 	// one hotspot changed or removed, the others kept in their order
 	const editHotspot = (id, changes) => setAttributes({ hotspots: hotspots.map(h => (h.id === id ? { ...h, ...changes } : h)) });
@@ -40,7 +40,27 @@ const General = ({ attributes, setAttributes, placing, setPlacing, animations })
 		<Panel id='interaction' title={__('Interaction', 'softicon-model-viewer')}>
 			<ToggleRow label={__('Let visitors rotate and zoom', 'softicon-model-viewer')} checked={cameraControls} onChange={set('cameraControls')} />
 
+			{cameraControls && <>
+				<ToggleRow label={__('Zoom', 'softicon-model-viewer')} tip={__('Off: visitors can turn the model but not zoom in or out.', 'softicon-model-viewer')} checked={zoom} onChange={set('zoom')} />
+
+				<ToggleRow label={__('Move sideways (pan)', 'softicon-model-viewer')} tip={__('Right-drag or two fingers move the model. Off: it stays in the middle.', 'softicon-model-viewer')} checked={pan} onChange={set('pan')} />
+			</>}
+
 			<ToggleRow label={__('Rotate automatically', 'softicon-model-viewer')} checked={autoRotate} onChange={set('autoRotate')} />
+
+			{autoRotate && <>
+				<div>
+					<FieldHead label={__('Rotation speed', 'softicon-model-viewer')} tip={__('Degrees a second.', 'softicon-model-viewer')} action={<Reset onClick={() => setAttributes({ rotationSpeed: 30 })} disabled={30 === rotationSpeed} />} />
+					<RangeControl label={__('Rotation speed', 'softicon-model-viewer')} hideLabelFromVision value={rotationSpeed} onChange={val => setAttributes({ rotationSpeed: undefined === val ? 30 : val })} min={5} max={120} step={5} __nextHasNoMarginBottom />
+				</div>
+
+				<div>
+					<FieldHead label={__('Start rotating after', 'softicon-model-viewer')} tip={__('Seconds, after the model loads or after a visitor lets go of it.', 'softicon-model-viewer')} action={<Reset onClick={() => setAttributes({ autoRotateDelay: 3 })} disabled={3 === autoRotateDelay} />} />
+					<RangeControl label={__('Start rotating after', 'softicon-model-viewer')} hideLabelFromVision value={autoRotateDelay} onChange={val => setAttributes({ autoRotateDelay: undefined === val ? 3 : val })} min={0} max={10} step={0.5} __nextHasNoMarginBottom />
+				</div>
+			</>}
+
+			<ToggleRow label={__('Full screen button', 'softicon-model-viewer')} tip={__('Not on iPhone, where browsers do not allow it.', 'softicon-model-viewer')} checked={fullscreen} onChange={set('fullscreen')} />
 
 			<ToggleRow label={__('Show a hint to drag', 'softicon-model-viewer')} checked={interactionPrompt} onChange={set('interactionPrompt')} />
 
@@ -50,7 +70,26 @@ const General = ({ attributes, setAttributes, placing, setPlacing, animations })
 				<FieldHead label={__('AR button text', 'softicon-model-viewer')} />
 				<TextControl label={__('AR button text', 'softicon-model-viewer')} hideLabelFromVision placeholder={__('View in your room', 'softicon-model-viewer')} value={arLabel} onChange={set('arLabel')} __next40pxDefaultSize __nextHasNoMarginBottom />
 			</div>}
+
+			{ar && <ToggleRow label={__('QR code on computers', 'softicon-model-viewer')} tip={__('On a computer the AR button opens a QR code. Visitors scan it, the page opens on their phone, and one tap places the model in their room.', 'softicon-model-viewer')} checked={arQr} onChange={set('arQr')} />}
 		</Panel>
+
+		{url && <Panel id='variants' title={__('Colors & materials', 'softicon-model-viewer')} badge={__('New', 'softicon-model-viewer')}>
+			{null === variants && <p className='softicon-model-viewer__note'>{__('Loading the model…', 'softicon-model-viewer')}</p>}
+
+			{variants && !variants.length && <p className='softicon-model-viewer__note'>{__('This model has no material variants. Variants (such as colors or fabrics) are made in the 3D program the model comes from, and saved in the GLB file.', 'softicon-model-viewer')}</p>}
+
+			{!!variants?.length && <>
+				<div>
+					<FieldHead label={__('Starting variant', 'softicon-model-viewer')} tip={__('The colors or materials the model shows first.', 'softicon-model-viewer')} />
+					<SelectControl label={__('Starting variant', 'softicon-model-viewer')} hideLabelFromVision value={variants.includes(variantName) ? variantName : ''}
+						options={[{ label: __('As saved in the model', 'softicon-model-viewer'), value: '' }, ...variants.map(name => ({ label: name, value: name }))]}
+						onChange={set('variantName')} __next40pxDefaultSize __nextHasNoMarginBottom />
+				</div>
+
+				<ToggleRow label={__('Show a button for each', 'softicon-model-viewer')} tip={__('Visitors switch between the variants with buttons at the top of the model.', 'softicon-model-viewer')} checked={variantButtons} onChange={set('variantButtons')} />
+			</>}
+		</Panel>}
 
 		{url && <Panel id='animation' title={__('Animation', 'softicon-model-viewer')} badge={__('New', 'softicon-model-viewer')}>
 			{null === animations && <p className='softicon-model-viewer__note'>{__('Loading the model…', 'softicon-model-viewer')}</p>}

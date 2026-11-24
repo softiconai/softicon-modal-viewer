@@ -41,15 +41,44 @@ if ( '' !== trim( $softicon_model_viewer_orbit ) ) {
 $softicon_model_viewer_flags = array();
 if ( ! empty( $attributes['cameraControls'] ) ) {
 	$softicon_model_viewer_flags[] = 'camera-controls';
+	if ( isset( $attributes['zoom'] ) && ! $attributes['zoom'] ) {
+		$softicon_model_viewer_flags[] = 'disable-zoom';
+	}
+	if ( isset( $attributes['pan'] ) && ! $attributes['pan'] ) {
+		$softicon_model_viewer_flags[] = 'disable-pan';
+	}
 }
 if ( ! empty( $attributes['autoRotate'] ) ) {
 	$softicon_model_viewer_flags[] = 'auto-rotate';
+	// only when changed, so model-viewer's own defaults (30deg a second, after 3 seconds) stay as they were
+	$softicon_model_viewer_speed = isset( $attributes['rotationSpeed'] ) ? min( 360, max( 1, (int) $attributes['rotationSpeed'] ) ) : 30;
+	$softicon_model_viewer_delay = isset( $attributes['autoRotateDelay'] ) ? min( 60, max( 0, (float) $attributes['autoRotateDelay'] ) ) : 3;
+	if ( 30 !== $softicon_model_viewer_speed ) {
+		$softicon_model_viewer_attrs['rotation-per-second'] = $softicon_model_viewer_speed . 'deg';
+	}
+	if ( 3.0 !== (float) $softicon_model_viewer_delay ) {
+		$softicon_model_viewer_attrs['auto-rotate-delay'] = (string) (int) round( $softicon_model_viewer_delay * 1000 );
+	}
 }
+$softicon_model_viewer_qr = '';
 if ( ! empty( $attributes['ar'] ) ) {
 	$softicon_model_viewer_flags[]           = 'ar';
 	$softicon_model_viewer_attrs['ar-modes'] = 'webxr scene-viewer quick-look';
 	$softicon_model_viewer_attrs['ar-scale'] = 'fixed';
+	if ( ! isset( $attributes['arQr'] ) || $attributes['arQr'] ) {
+		$softicon_model_viewer_qr = softicon_model_viewer_ar_qr_attr();
+	}
 }
+
+// material variants (colors saved in the model): the one it starts with, and buttons that switch them (built by view.js)
+if ( ! empty( $attributes['variantName'] ) ) {
+	// exactly as saved in the model, so model-viewer finds it ("Blue  Fabric" keeps both spaces)
+	$softicon_model_viewer_attrs['variant-name'] = esc_attr( $attributes['variantName'] );
+}
+if ( ! empty( $attributes['variantButtons'] ) ) {
+	$softicon_model_viewer_attrs['data-variant-buttons'] = esc_attr__( 'Colors and materials', 'softicon-model-viewer' );
+}
+$softicon_model_viewer_fullscreen = ! empty( $attributes['fullscreen'] );
 
 // the model's own animation: looping autoplay is model-viewer's; view.js plays it once and runs the play/pause button
 $softicon_model_viewer_autoplay = ! empty( $attributes['animationAutoplay'] );
@@ -73,6 +102,7 @@ foreach ( $softicon_model_viewer_attrs as $softicon_model_viewer_name => $softic
 	$softicon_model_viewer_html .= ' ' . $softicon_model_viewer_name . '="' . $softicon_model_viewer_value . '"';
 }
 $softicon_model_viewer_html .= $softicon_model_viewer_flags ? ' ' . implode( ' ', $softicon_model_viewer_flags ) : '';
+$softicon_model_viewer_html .= $softicon_model_viewer_qr;
 
 // hotspots, drawn by includes/hotspots.php (shared with the WooCommerce popup)
 $softicon_model_viewer_hotspots = softicon_model_viewer_hotspots_html( isset( $attributes['hotspots'] ) ? $attributes['hotspots'] : array(), ! isset( $attributes['hotspotLabels'] ) || (bool) $attributes['hotspotLabels'] );
@@ -86,6 +116,13 @@ $softicon_model_viewer_wrapper = get_block_wrapper_attributes( array( 'class' =>
 			<button type="button" class="softicon-model-viewer__play" aria-label="<?php esc_attr_e( 'Play animation', 'softicon-model-viewer' ); ?>" data-label-play="<?php esc_attr_e( 'Play animation', 'softicon-model-viewer' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause animation', 'softicon-model-viewer' ); ?>" hidden>
 				<svg class="softicon-model-viewer__play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
 				<svg class="softicon-model-viewer__pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+			</button>
+		<?php endif; ?>
+		<?php if ( $softicon_model_viewer_fullscreen ) : ?>
+			<?php // shown by view.js where the browser allows full screen (not on iPhone) ?>
+			<button type="button" class="softicon-model-viewer__fullscreen" aria-label="<?php esc_attr_e( 'Full screen', 'softicon-model-viewer' ); ?>" data-label-enter="<?php esc_attr_e( 'Full screen', 'softicon-model-viewer' ); ?>" data-label-exit="<?php esc_attr_e( 'Exit full screen', 'softicon-model-viewer' ); ?>" hidden>
+				<svg class="softicon-model-viewer__enter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+				<svg class="softicon-model-viewer__exit-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
 			</button>
 		<?php endif; ?>
 		<?php if ( ! empty( $attributes['ar'] ) ) : ?>

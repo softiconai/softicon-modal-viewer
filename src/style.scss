@@ -180,3 +180,174 @@
 	transition: opacity 0.15s, visibility 0.15s;
 	pointer-events: none;
 }
+
+// full screen, at the top right; the whole figure goes full screen, so the model fills it
+.wp-block-softicon-model-viewer .softicon-model-viewer__fullscreen {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 50%;
+	background: #fff;
+	color: #111;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	cursor: pointer;
+
+	&[hidden] {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+
+	.softicon-model-viewer__exit-icon,
+	&.is-fullscreen .softicon-model-viewer__enter-icon {
+		display: none;
+	}
+
+	&.is-fullscreen .softicon-model-viewer__exit-icon {
+		display: block;
+	}
+}
+
+.wp-block-softicon-model-viewer:fullscreen {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	background: #fff;
+
+	model-viewer {
+		flex: 1;
+		height: auto !important; // over the block's own height, set inline
+	}
+}
+
+// buttons for the colors and materials saved in the model, at the top left
+.wp-block-softicon-model-viewer .softicon-model-viewer__variants {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	display: flex;
+	gap: 6px;
+	max-width: calc(100% - 88px);
+	padding: 2px;
+	overflow-x: auto;
+	scrollbar-width: none;
+
+	button {
+		flex: none;
+		min-height: 36px;
+		padding: 0 14px;
+		border: 1px solid rgba(0, 0, 0, 0.15);
+		border-radius: 999px;
+		background: #fff;
+		color: #111;
+		font: inherit;
+		font-size: 13px;
+		line-height: 1;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		cursor: pointer;
+
+		&[aria-pressed="true"] {
+			border-color: #111;
+			background: #111;
+			color: #fff;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+}
+
+// opened from the QR code on a phone: one tap starts AR (it cannot start without one)
+.wp-block-softicon-model-viewer .softicon-model-viewer__ar-go {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	min-height: 52px;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 999px;
+	background: #111;
+	color: #fff;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+	transform: translate(-50%, -50%);
+	cursor: pointer;
+}
+
+// the QR code popup for "View in your room" on a computer (added to the page by src/utils/ar-qr.js)
+.softicon-model-viewer-qr {
+	width: min(340px, calc(100vw - 32px));
+	padding: 28px 24px 24px;
+	border: 0;
+	border-radius: 16px;
+	background: #fff;
+	color: #111;
+	text-align: center;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+
+	&::backdrop {
+		background: rgba(0, 0, 0, 0.55);
+	}
+}
+
+.softicon-model-viewer-qr__close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #111;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		background: #f0f0f0;
+	}
+}
+
+.softicon-model-viewer-qr__title {
+	margin: 0 0 16px;
+	color: inherit;
+	font-size: 20px;
+	line-height: 1.3;
+}
+
+.softicon-model-viewer-qr__code {
+	width: 220px;
+	height: 220px;
+	margin: 0 auto;
+
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+}
+
+.softicon-model-viewer-qr__text {
+	margin: 16px 0 0;
+	color: #555;
+	font-size: 14px;
+	line-height: 1.5;
+}

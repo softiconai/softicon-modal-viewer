@@ -1,4 +1,8 @@
 import './view.scss';
+import { setupArQr } from '../utils/ar-qr';
+
+// "View in your room" on a computer: a QR code that opens the product on a phone
+setupArQr();
 
 // a product's 3D model: a popup from "View in 3D" (product and shop pages) or a place in the product gallery;
 // the model loads only when it shows
@@ -14,13 +18,19 @@ const load = viewer => {
 const setupPopup = box => {
 	const dialog = box.querySelector('dialog');
 
-	box.querySelector('.softicon-model-viewer-wc__open').addEventListener('click', () => {
+	const open = () => {
 		const viewer = dialog.querySelector('model-viewer');
 		if (viewer) {
 			load(viewer);
 		}
-		dialog.showModal();
-	});
+		if (!dialog.open) {
+			dialog.showModal();
+		}
+	};
+	box.querySelector('.softicon-model-viewer-wc__open').addEventListener('click', open);
+	// opened on a phone from the AR QR code (src/utils/ar-qr.js); not once gallery mode has moved the viewer out
+	const viewer = dialog.querySelector('model-viewer');
+	viewer?.addEventListener('softicon-model-viewer-reveal', () => dialog.contains(viewer) && open());
 
 	box.querySelector('.softicon-model-viewer-wc__close').addEventListener('click', () => dialog.close());
 
@@ -79,6 +89,7 @@ const setupGallery = (box, gallery) => {
 	};
 
 	thumb.querySelector('button').addEventListener('click', () => show(true));
+	viewer.addEventListener('softicon-model-viewer-reveal', () => show(true));
 	toggle.addEventListener('click', () => show(stage.hidden));
 	// a photo's thumbnail brings the photos back
 	gallery.addEventListener('click', event => {

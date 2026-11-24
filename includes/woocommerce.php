@@ -505,7 +505,7 @@ function softicon_model_viewer_wc_markup( $product_id, $place = 'product' ) {
 		<dialog class="softicon-model-viewer-wc__dialog" aria-label="<?php echo esc_attr( $label ); ?>">
 			<button type="button" class="softicon-model-viewer-wc__close" aria-label="<?php esc_attr_e( 'Close', 'softicon-model-viewer' ); ?>">&times;</button>
 			<figure class="wp-block-softicon-model-viewer">
-				<model-viewer data-src="<?php echo esc_url( $model['url'] ); ?>" alt="<?php echo esc_attr( $model['alt'] ); ?>"<?php echo $model['poster'] ? ' poster="' . esc_url( $model['poster'] ) . '"' : ''; ?> camera-controls auto-rotate touch-action="pan-y" environment-image="neutral" shadow-intensity="1"<?php echo $model['ar'] ? ' ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"' : ''; ?>>
+				<model-viewer data-src="<?php echo esc_url( $model['url'] ); ?>" alt="<?php echo esc_attr( $model['alt'] ); ?>"<?php echo $model['poster'] ? ' poster="' . esc_url( $model['poster'] ) . '"' : ''; ?> camera-controls auto-rotate touch-action="pan-y" environment-image="neutral" shadow-intensity="1"<?php echo $model['ar'] ? ' ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"' . softicon_model_viewer_ar_qr_attr() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_ar_qr_attr(). ?>>
 					<?php echo softicon_model_viewer_hotspots_html( $model['hotspots'], $model['labels'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_hotspots_html(). ?>
 					<?php if ( $model['ar'] ) : ?>
 						<button type="button" slot="ar-button" class="softicon-model-viewer__ar">

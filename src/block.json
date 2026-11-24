@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "softicon/model-viewer",
-	"version": "1.6.1",
+	"version": "1.7.0",
 	"title": "3D Model Viewer",
 	"category": "media",
 	"description": "Show an interactive 3D model that visitors can rotate, zoom and place in their own room with augmented reality.",
-	"keywords": [ "3d", "model viewer", "3d viewer", "glb", "gltf", "ar", "augmented reality", "product", "hotspot", "animation" ],
+	"keywords": [ "3d", "model viewer", "3d viewer", "glb", "gltf", "ar", "augmented reality", "product", "hotspot", "animation", "qr code", "fullscreen", "variants" ],
 	"textdomain": "softicon-model-viewer",
 	"attributes": {
 		"url": { "type": "string", "default": "" },
@@ -30,7 +30,15 @@
 		"animationAutoplay": { "type": "boolean", "default": false },
 		"animationName": { "type": "string", "default": "" },
 		"animationLoop": { "type": "boolean", "default": true },
-		"animationButton": { "type": "boolean", "default": false }
+		"animationButton": { "type": "boolean", "default": false },
+		"arQr": { "type": "boolean", "default": true },
+		"zoom": { "type": "boolean", "default": true },
+		"pan": { "type": "boolean", "default": true },
+		"rotationSpeed": { "type": "number", "default": 30 },
+		"autoRotateDelay": { "type": "number", "default": 3 },
+		"fullscreen": { "type": "boolean", "default": false },
+		"variantName": { "type": "string", "default": "" },
+		"variantButtons": { "type": "boolean", "default": false }
 	},
 	"supports": {
 		"align": [ "wide", "full" ],

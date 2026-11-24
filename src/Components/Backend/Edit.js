@@ -31,18 +31,23 @@ const useViewerLibrary = () => useRefEffect(node => {
 	});
 }, []);
 
-// the model's animations once it has loaded (null while it loads), and whether one is playing
+// the model's animations and material variants once it has loaded (null while it loads), and whether an animation is playing
 const useAnimations = viewer => {
 	const [animations, setAnimations] = useState(null);
+	const [variants, setVariants] = useState(null);
 	const [playing, setPlaying] = useState(false);
 
 	useEffect(() => {
 		setAnimations(null);
+		setVariants(null);
 		setPlaying(false);
 		if (!viewer) {
 			return;
 		}
-		const onLoad = () => setAnimations([...(viewer.availableAnimations || [])]);
+		const onLoad = () => {
+			setAnimations([...(viewer.availableAnimations || [])]);
+			setVariants([...(viewer.availableVariants || [])]);
+		};
 		const onPlay = () => setPlaying(true);
 		const onStop = () => setPlaying(false);
 		viewer.addEventListener('load', onLoad);
@@ -60,15 +65,15 @@ const useAnimations = viewer => {
 		};
 	}, [viewer]);
 
-	return { animations, playing };
+	return { animations, variants, playing };
 };
 
 const Edit = ({ attributes, setAttributes, isSelected }) => {
-	const { url, id, alt, posterUrl, caption, height, cameraControls, autoRotate, interactionPrompt, exposure, shadowIntensity, environment, cameraOrbit, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton } = attributes;
+	const { url, id, alt, posterUrl, caption, height, cameraControls, autoRotate, interactionPrompt, exposure, shadowIntensity, environment, cameraOrbit, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons } = attributes;
 	// "Add hotspot" was clicked: the next click on the model places it
 	const [placing, setPlacing] = useState(false);
 	const [viewer, setViewer] = useState(null);
-	const { animations, playing } = useAnimations(viewer);
+	const { animations, variants, playing } = useAnimations(viewer);
 	const playAnimation = () => viewer.play(animationLoop ? undefined : { repetitions: 1 });
 
 	// a changed animation setting plays it again from the start, as a visitor sees it; paused while placing a hotspot
@@ -120,7 +125,7 @@ const Edit = ({ attributes, setAttributes, isSelected }) => {
 				name={__('Replace model', 'softicon-model-viewer')} />
 		</BlockControls>
 
-		<Settings {...{ attributes, setAttributes, placing: placing && isSelected, setPlacing, animations }} />
+		<Settings {...{ attributes, setAttributes, placing: placing && isSelected, setPlacing, animations, variants }} />
 
 		<figure {...blockProps}>
 			<model-viewer key={url} ref={setViewer} src={url} alt={alt} poster={posterUrl || undefined}
@@ -131,6 +136,12 @@ const Edit = ({ attributes, setAttributes, isSelected }) => {
 				interaction-prompt={interactionPrompt ? 'auto' : 'none'}
 				camera-orbit={cameraOrbit || undefined}
 				camera-controls={cameraControls ? '' : undefined}
+				disable-zoom={cameraControls && !zoom ? '' : undefined}
+				disable-pan={cameraControls && !pan ? '' : undefined}
+				// the same limits as render.php
+				rotation-per-second={30 !== rotationSpeed ? `${Math.min(360, Math.max(1, Math.trunc(rotationSpeed)))}deg` : undefined}
+				auto-rotate-delay={3 !== autoRotateDelay ? String(Math.round(Math.min(60, Math.max(0, autoRotateDelay)) * 1000)) : undefined}
+				variant-name={variantName || undefined}
 				// a turning model is hard to click on
 				auto-rotate={autoRotate && !placing ? '' : undefined}
 				style={{ height: height || '520px' }}
@@ -156,6 +167,18 @@ const Edit = ({ attributes, setAttributes, isSelected }) => {
 					<svg className='softicon-model-viewer__play-icon' width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true' focusable='false'><path d='M8 5.5v13l10.5-6.5L8 5.5z' /></svg>
 					<svg className='softicon-model-viewer__pause-icon' width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true' focusable='false'><path d='M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' /></svg>
 				</button>}
+
+				{fullscreen && <button type='button' className='softicon-model-viewer__fullscreen' aria-label={__('Full screen', 'softicon-model-viewer')} onClick={event => event.stopPropagation()}>
+					<svg className='softicon-model-viewer__enter-icon' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' aria-hidden='true' focusable='false'><path d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5' /></svg>
+				</button>}
+
+				{variantButtons && !!variants?.length && <div className='softicon-model-viewer__variants' role='group' aria-label={__('Colors and materials', 'softicon-model-viewer')}>
+					{variants.map(name => <button key={name} type='button' aria-pressed={name === variantName}
+						onClick={event => {
+							event.stopPropagation();
+							setAttributes({ variantName: name });
+						}}>{name}</button>)}
+				</div>}
 			</model-viewer>
 
 			{placing && isSelected && <div className='softicon-model-viewer__placing' role='status'>

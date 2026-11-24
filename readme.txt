@@ -4,7 +4,7 @@ Tags: 3d model viewer, 3d viewer, model viewer, augmented reality, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,9 +32,10 @@ https://www.youtube.com/watch?v=d9PBiN0VYzI
 
 * **Your model:** upload a GLB or glTF file, pick one from the media library, or add one from a URL.
 * **Accessibility:** alternative text, plus an optional poster image that shows while the model loads.
-* **Interaction:** rotate and zoom, automatic rotation, and a small hint that invites visitors to drag.
+* **Interaction:** rotate and zoom (turn zoom or panning off if you like), automatic rotation with its speed and delay, a small hint that invites visitors to drag, and a full screen button.
 * **Animation:** play the animations saved in your model (a door that opens, a walking character, a product demo). Pick one, play it automatically, once or in a loop, and add a play/pause button.
-* **Augmented reality:** turn the "View in your room" button on or off, and write your own button text.
+* **Augmented reality:** turn the "View in your room" button on or off, and write your own button text. On a computer the button opens a QR code: visitors scan it with their phone, the page opens there, and one tap places the model in their room.
+* **Colors and materials:** when the model has material variants, choose the one it starts with and show a button for each, so visitors switch colors themselves.
 * **Appearance:** height, brightness, shadow strength, and two lighting styles (soft studio or classic).
 * **Camera:** choose the starting angle, or let the viewer pick one for you.
 * **Hotspots:** click on the model to add numbered points, each with a label and a short text. They turn with the model, fade when they are behind it, and open their text on click.
@@ -147,9 +148,9 @@ GLB (recommended, a single file) and glTF. To place models in a room on iPhone a
 
 WordPress does not allow these file types by default, so the plugin adds them to the list of allowed uploads for users who can already upload files. This is the only server-side change it makes.
 
-= Why can't I see the "View in your room" button on my computer? =
+= What does "View in your room" do on a computer? =
 
-Augmented reality needs a phone or tablet with a camera and AR support. On other devices the button stays hidden, and visitors can still rotate and zoom the model.
+Augmented reality needs a phone or tablet with a camera and AR support. On a computer the button opens a QR code instead: visitors scan it with their phone's camera, the same page opens on the phone at that model, and one tap places it in their room. The QR code is made in the browser; nothing is sent to another service. Turn it off under **Interaction → QR code on computers**, or for the whole site, including WooCommerce products, with `add_filter( 'softicon_model_viewer_ar_qr', '__return_false' );`.
 
 = How do hotspots work? =
 
@@ -218,6 +219,12 @@ Visit our support website, [softiconai.com](https://softiconai.com/), or send an
 
 == Changelog ==
 
+= 1.7.0 =
+* New: "View in your room" on computers. The button opens a QR code; visitors scan it, the page opens on their phone at the model, and one tap places it in their room. In the block, the shortcode and the WooCommerce popup and gallery. On by default where AR is on; turn it off under Interaction, or with the `softicon_model_viewer_ar_qr` filter.
+* New: colors and materials in the block. When a model has material variants, choose the one it starts with and show a button for each.
+* New: a full screen button (off by default).
+* New: turn zoom or panning off, and set the speed and the delay of the automatic rotation.
+
 = 1.6.1 =
 * New: two videos. "What's new in 1.6" shows animations, the product gallery, the shop button and colors in 3D in one minute; the WooCommerce tutorial sets them up step by step in two minutes.
 * The videos are linked from the Model Viewer dashboard (Welcome, Getting started and Help), the product's 3D model tab, WooCommerce › Settings › Products › 3D models, and the block's Animation section.
@@ -279,6 +286,9 @@ Visit our support website, [softiconai.com](https://softiconai.com/), or send an
 
 == Upgrade Notice ==
 
+= 1.7.0 =
+Adds "View in your room" on computers with a QR code, color buttons for material variants, full screen, and camera options. Models with AR now show the QR button on computers; turn it off under Interaction if you prefer.
+
 = 1.6.1 =
 Adds links to the new "What's new in 1.6" video and the WooCommerce tutorial. Nothing changes on your pages.
 
@@ -316,6 +326,7 @@ The block loads one bundled library, model-viewer by Google, from the plugin fol
 * **@google/model-viewer 4.4.0**, Apache License 2.0. Source: https://github.com/google/model-viewer/tree/v4.4.0
 * It includes **three.js r183** (MIT, https://github.com/mrdoob/three.js), **Lit** (BSD-3-Clause, https://github.com/lit/lit) and **@monogrid/gainmap-js** (MIT, https://github.com/MONOGRID/gainmap-js).
 * For compressed models, `vendor/model-viewer/decoders/` holds the **Draco** decoder (Apache License 2.0, https://github.com/google/draco) and the **Basis Universal** transcoder (Apache License 2.0, https://github.com/BinomialLLC/basis_universal), unmodified from three.js r183 (`examples/jsm/libs/draco/gltf/` and `examples/jsm/libs/basis/`). `assets/js/viewer-decoders.js` points the viewer at them.
+* **qrcode-generator 1.5.2** by Kazuhiko Arase, MIT License, https://github.com/kazuhikoarase/qrcode-generator. It makes the QR code for "View in your room" on computers, in the browser. It is bundled into `build/qrcode.js`, which loads only when the QR code opens; its readable source is at the link above.
 
 The minified file `vendor/model-viewer/model-viewer.min.js` is the unmodified `dist/model-viewer-umd.min.js` from the npm package. The readable, non-minified build of the same version is included next to it as `vendor/model-viewer/model-viewer.js`, together with the Apache license and a list of all bundled projects in `vendor/model-viewer/THIRD-PARTY-NOTICES.txt`.
 

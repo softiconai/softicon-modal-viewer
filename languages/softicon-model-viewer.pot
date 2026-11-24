@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Softicon 3D Model Viewer – Interactive 3D & AR Product Viewer 1.6.1\n"
+"Project-Id-Version: Softicon 3D Model Viewer – Interactive 3D & AR Product Viewer 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-model-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T06:51:39+00:00\n"
+"POT-Creation-Date: 2026-11-24T14:36:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-model-viewer\n"
@@ -41,14 +41,41 @@ msgstr ""
 msgid "View in your room"
 msgstr ""
 
-#: build/render.php:86
+#: build/render.php:79
+#: build/index.js:3
+msgid "Colors and materials"
+msgstr ""
+
+#: build/render.php:116
 #: build/index.js:3
 msgid "Play animation"
 msgstr ""
 
-#: build/render.php:86
+#: build/render.php:116
 #: build/index.js:3
 msgid "Pause animation"
+msgstr ""
+
+#: build/render.php:123
+#: build/index.js:3
+msgid "Full screen"
+msgstr ""
+
+#: build/render.php:123
+msgid "Exit full screen"
+msgstr ""
+
+#: includes/ar-qr.php:29
+msgid "See it in your room"
+msgstr ""
+
+#: includes/ar-qr.php:30
+msgid "Point your phone’s camera at this code. This page opens on your phone, ready to place the model in your room."
+msgstr ""
+
+#: includes/ar-qr.php:31
+#: includes/woocommerce.php:506
+msgid "Close"
 msgstr ""
 
 #: includes/dashboard.php:27
@@ -805,10 +832,6 @@ msgstr ""
 msgid "View %s in 3D"
 msgstr ""
 
-#: includes/woocommerce.php:506
-msgid "Close"
-msgstr ""
-
 #: includes/woocommerce.php:526
 msgid "Photos"
 msgstr ""
@@ -825,16 +848,16 @@ msgstr ""
 msgid "The material variant of the 3D model that shows when shoppers choose this variation."
 msgstr ""
 
-#: softicon-model-viewer.php:191
+#: softicon-model-viewer.php:194
 #: build/index.js:1
 msgid "Video tutorial"
 msgstr ""
 
-#: softicon-model-viewer.php:196
+#: softicon-model-viewer.php:199
 msgid "Support website"
 msgstr ""
 
-#: softicon-model-viewer.php:201
+#: softicon-model-viewer.php:204
 msgid "Email support"
 msgstr ""
 
@@ -1065,7 +1088,47 @@ msgid "Let visitors rotate and zoom"
 msgstr ""
 
 #: build/index.js:1
+msgid "Zoom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Off: visitors can turn the model but not zoom in or out."
+msgstr ""
+
+#: build/index.js:1
+msgid "Move sideways (pan)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right-drag or two fingers move the model. Off: it stays in the middle."
+msgstr ""
+
+#: build/index.js:1
 msgid "Rotate automatically"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rotation speed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Degrees a second."
+msgstr ""
+
+#: build/index.js:1
+msgid "Start rotating after"
+msgstr ""
+
+#: build/index.js:1
+msgid "Seconds, after the model loads or after a visitor lets go of it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Full screen button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Not on iPhone, where browsers do not allow it."
 msgstr ""
 
 #: build/index.js:1
@@ -1085,11 +1148,47 @@ msgid "AR button text"
 msgstr ""
 
 #: build/index.js:1
-msgid "Animation"
+msgid "QR code on computers"
+msgstr ""
+
+#: build/index.js:1
+msgid "On a computer the AR button opens a QR code. Visitors scan it, the page opens on their phone, and one tap places the model in their room."
+msgstr ""
+
+#: build/index.js:1
+msgid "Colors & materials"
 msgstr ""
 
 #: build/index.js:1
 msgid "Loading the model…"
+msgstr ""
+
+#: build/index.js:1
+msgid "This model has no material variants. Variants (such as colors or fabrics) are made in the 3D program the model comes from, and saved in the GLB file."
+msgstr ""
+
+#: build/index.js:1
+msgid "Starting variant"
+msgstr ""
+
+#: build/index.js:1
+msgid "The colors or materials the model shows first."
+msgstr ""
+
+#: build/index.js:1
+msgid "As saved in the model"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show a button for each"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visitors switch between the variants with buttons at the top of the model."
+msgstr ""
+
+#: build/index.js:1
+msgid "Animation"
 msgstr ""
 
 #: build/index.js:1
@@ -1283,4 +1382,19 @@ msgstr ""
 #: build/block.json
 msgctxt "block keyword"
 msgid "animation"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "qr code"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "fullscreen"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "variants"
 msgstr ""
