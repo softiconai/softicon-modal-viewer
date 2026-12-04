@@ -34,6 +34,19 @@ $softicon_model_viewer_attrs = array(
 if ( ! empty( $attributes['posterUrl'] ) ) {
 	$softicon_model_viewer_attrs['poster'] = esc_url( $attributes['posterUrl'] );
 }
+// a custom environment image lights the model instead of the light style, and can be the background too
+$softicon_model_viewer_environment = ! empty( $attributes['environmentImageUrl'] ) && is_string( $attributes['environmentImageUrl'] ) ? esc_url( $attributes['environmentImageUrl'] ) : '';
+if ( '' !== $softicon_model_viewer_environment ) {
+	$softicon_model_viewer_attrs['environment-image'] = $softicon_model_viewer_environment;
+	if ( ! empty( $attributes['skybox'] ) ) {
+		$softicon_model_viewer_attrs['skybox-image'] = $softicon_model_viewer_environment;
+		// the lengths model-viewer reads (m, cm, mm); anything else is dropped
+		$softicon_model_viewer_ground = isset( $attributes['skyboxHeight'] ) && is_string( $attributes['skyboxHeight'] ) ? $attributes['skyboxHeight'] : '';
+		if ( preg_match( '/^\d+(\.\d+)?(m|cm|mm)$/D', $softicon_model_viewer_ground ) ) {
+			$softicon_model_viewer_attrs['skybox-height'] = esc_attr( $softicon_model_viewer_ground );
+		}
+	}
+}
 if ( '' !== trim( $softicon_model_viewer_orbit ) ) {
 	$softicon_model_viewer_attrs['camera-orbit'] = esc_attr( trim( $softicon_model_viewer_orbit ) );
 }

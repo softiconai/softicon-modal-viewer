@@ -10,6 +10,9 @@ export const tabs = [
 export const ALLOWED_TYPES = ['model/gltf-binary', 'model/gltf+json'];
 export const ACCEPT = '.glb,.gltf,model/gltf-binary,model/gltf+json';
 
+// a custom environment image: HDR (allowed by softicon_model_viewer_upload_mimes) or an equirectangular panorama
+export const ENVIRONMENT_TYPES = ['image/vnd.radiance', 'image/jpeg', 'image/png', 'image/webp'];
+
 // the tutorial on the SoftIcon YouTube channel (the Plugins screen links it too, from softicon-model-viewer.php)
 export const TUTORIAL_URL = 'https://www.youtube.com/watch?v=9WtqRuBFUv8';
 

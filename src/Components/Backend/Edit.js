@@ -69,7 +69,7 @@ const useAnimations = viewer => {
 };
 
 const Edit = ({ attributes, setAttributes, isSelected }) => {
-	const { url, id, alt, posterUrl, caption, height, cameraControls, autoRotate, interactionPrompt, exposure, shadowIntensity, environment, cameraOrbit, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons } = attributes;
+	const { url, id, alt, posterUrl, caption, height, cameraControls, autoRotate, interactionPrompt, exposure, shadowIntensity, environment, environmentImageUrl, skybox, skyboxHeight, cameraOrbit, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons } = attributes;
 	// "Add hotspot" was clicked: the next click on the model places it
 	const [placing, setPlacing] = useState(false);
 	const [viewer, setViewer] = useState(null);
@@ -132,7 +132,11 @@ const Edit = ({ attributes, setAttributes, isSelected }) => {
 				animation-name={animationName || undefined}
 				exposure={String(exposure)}
 				shadow-intensity={String(shadowIntensity)}
-				environment-image={environment}
+				environment-image={environmentImageUrl || environment}
+				// the same as render.php: the background and its ground only with an environment image
+				skybox-image={environmentImageUrl && skybox ? environmentImageUrl : undefined}
+				// '0' (model-viewer's default, no ground) instead of removing it, which the library cannot handle
+				skybox-height={environmentImageUrl && skybox && /^\d+(\.\d+)?(m|cm|mm)$/.test(skyboxHeight) ? skyboxHeight : '0'}
 				interaction-prompt={interactionPrompt ? 'auto' : 'none'}
 				camera-orbit={cameraOrbit || undefined}
 				camera-controls={cameraControls ? '' : undefined}

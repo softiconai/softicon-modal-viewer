@@ -129,7 +129,8 @@ function softicon_model_viewer_no_inspector_tabs( $settings ) {
 add_filter( 'block_editor_settings_all', 'softicon_model_viewer_no_inspector_tabs' );
 
 /**
- * Allows GLB and glTF files in the media library, so models can be picked in the block.
+ * Allows GLB and glTF files in the media library, so models can be picked in the block,
+ * and HDR files for the block's environment image.
  *
  * WordPress blocks these file types by default and the REST API cannot change that,
  * so this small filter is the only way to let editors upload their models.
@@ -141,6 +142,7 @@ function softicon_model_viewer_upload_mimes( $mimes ) {
 	if ( current_user_can( 'upload_files' ) ) {
 		$mimes['glb']  = 'model/gltf-binary';
 		$mimes['gltf'] = 'model/gltf+json';
+		$mimes['hdr']  = 'image/vnd.radiance';
 	}
 
 	return $mimes;
@@ -148,7 +150,39 @@ function softicon_model_viewer_upload_mimes( $mimes ) {
 add_filter( 'upload_mimes', 'softicon_model_viewer_upload_mimes' );
 
 /**
- * Confirms the type of GLB and glTF uploads, which PHP often reports as a generic binary or text file.
+ * Whether an upload starts like a real GLB, glTF or HDR file, so another file renamed to one of them is not let through.
+ *
+ * @param string $file Full path to the uploaded file.
+ * @param string $ext  Lowercase file extension.
+ * @return bool
+ */
+function softicon_model_viewer_file_starts_like( $file, $ext ) {
+	if ( ! is_string( $file ) || '' === $file || ! is_readable( $file ) ) {
+		return false;
+	}
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the local temporary upload, not a URL.
+	$head = file_get_contents( $file, false, null, 0, 512 );
+	if ( false === $head || '' === $head ) {
+		return false;
+	}
+
+	switch ( $ext ) {
+		case 'hdr':
+			// Radiance RGBE: the first line is "#?RADIANCE" or "#?RGBE"
+			return 0 === strncmp( $head, '#?RADIANCE', 10 ) || 0 === strncmp( $head, '#?RGBE', 6 );
+		case 'glb':
+			// binary glTF: the magic "glTF"
+			return 0 === strncmp( $head, 'glTF', 4 );
+		case 'gltf':
+			// glTF is a JSON object (an optional BOM and spaces before it)
+			$head = ltrim( preg_replace( '/^\xEF\xBB\xBF/', '', $head ), " \t\r\n" );
+			return '' !== $head && '{' === $head[0];
+	}
+	return false;
+}
+
+/**
+ * Confirms the type of GLB, glTF and HDR uploads, which PHP often reports as a generic binary or text file.
  *
  * @param array        $data      File data: ext, type and proper_filename.
  * @param string       $file      Full path to the uploaded file.
@@ -164,10 +198,12 @@ function softicon_model_viewer_check_filetype( $data, $file, $filename, $mimes )
 	$types = array(
 		'glb'  => 'model/gltf-binary',
 		'gltf' => 'model/gltf+json',
+		'hdr'  => 'image/vnd.radiance',
 	);
 	$ext   = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
 
-	if ( isset( $types[ $ext ] ) && current_user_can( 'upload_files' ) ) {
+	// only when the file really starts like one of them: a renamed HTML or PHP file stays refused
+	if ( isset( $types[ $ext ] ) && current_user_can( 'upload_files' ) && softicon_model_viewer_file_starts_like( $file, $ext ) ) {
 		$data['ext']  = $ext;
 		$data['type'] = $types[ $ext ];
 	}
