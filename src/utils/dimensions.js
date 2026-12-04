@@ -61,6 +61,13 @@ export const readDimensions = viewer => {
 const overlays = new WeakMap();
 // the labels keep this far inside the viewer, so they are never cut off at its edges
 const MARGIN = 6;
+// what a label moves off: the viewer's buttons (AR, play, full screen, the ruler, colors) and the hotspots with their
+// labels and open text; only those seen count (a hidden one has no size, closed text is visibility: hidden)
+const OBSTACLES = ':scope > button, :scope > .softicon-model-viewer__variants, .softicon-model-viewer__hotspot-label, .softicon-model-viewer__hotspot-text';
+// where a label may sit along its line, the middle first
+const STOPS = [0.5, 0.35, 0.65, 0.2, 0.8];
+// two boxes { x, y, w, h } that overlap, with a little room between them
+const overlap = (a, b) => a.x < b.x + b.w + 4 && b.x < a.x + a.w + 4 && a.y < b.y + b.h + 4 && b.y < a.y + a.h + 4;
 
 // draws the overlay on a viewer and returns a function that takes it off again; a second call keeps the first one
 export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} } = {}) => {
@@ -185,6 +192,23 @@ export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} 
 			xy.push([hit.canvasPosition.x, hit.canvasPosition.y]);
 		}
 		tries = 0;
+
+		// read first (the labels' sizes, what is in the way), then write, so a frame makes one layout
+		SEGMENTS.forEach(([axis]) => {
+			tags[axis].hidden = false;
+		});
+		const boxes = SEGMENTS.map(([axis]) => [tags[axis].offsetWidth, tags[axis].offsetHeight]);
+		const width = viewer.clientWidth;
+		const height = viewer.clientHeight;
+		const origin = viewer.getBoundingClientRect();
+		const blocked = [];
+		viewer.querySelectorAll(OBSTACLES).forEach(element => {
+			const r = element.getBoundingClientRect();
+			if (r.width && r.height && 'hidden' !== win.getComputedStyle(element).visibility) {
+				blocked.push({ x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height });
+			}
+		});
+
 		const points = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 		halo.setAttribute('points', points);
 		line.setAttribute('points', points);
@@ -194,18 +218,22 @@ export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} 
 		});
 		svg.removeAttribute('hidden');
 
-		// each label in the middle of its line, kept inside the viewer; sizes read first, then all moved
-		const width = viewer.clientWidth;
-		const height = viewer.clientHeight;
-		const boxes = SEGMENTS.map(([axis]) => {
-			tags[axis].hidden = false;
-			return [tags[axis].offsetWidth, tags[axis].offsetHeight];
-		});
+		// each label on its line, kept inside the viewer: the middle, or the first place nearer an end that is clear
+		// of the buttons, the hotspots and the labels placed before it; when the whole line is covered (a short line
+		// under the AR button), just past what covers its middle; the middle when nothing is clear
 		SEGMENTS.forEach(([axis], i) => {
 			const [w, h] = boxes[i];
-			const x = Math.max(MARGIN, Math.min(width - w - MARGIN, (xy[i][0] + xy[i + 1][0] - w) / 2));
-			const y = Math.max(MARGIN, Math.min(height - h - MARGIN, (xy[i][1] + xy[i + 1][1] - h) / 2));
-			tags[axis].style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+			const fit = (x, y) => ({ x: Math.max(MARGIN, Math.min(width - w - MARGIN, x)), y: Math.max(MARGIN, Math.min(height - h - MARGIN, y)), w, h });
+			const at = t => fit(xy[i][0] + (xy[i + 1][0] - xy[i][0]) * t - w / 2, xy[i][1] + (xy[i + 1][1] - xy[i][1]) * t - h / 2);
+			const clear = spot => !blocked.some(other => overlap(spot, other));
+			const middle = at(0.5);
+			let box = STOPS.map(at).find(clear);
+			if (!box) {
+				const cover = blocked.find(other => overlap(middle, other));
+				box = [fit(middle.x, cover.y - h - 6), fit(middle.x, cover.y + cover.h + 6), fit(cover.x - w - 6, middle.y), fit(cover.x + cover.w + 6, middle.y)].find(clear) || middle;
+			}
+			blocked.push(box);
+			tags[axis].style.transform = `translate(${box.x.toFixed(1)}px, ${box.y.toFixed(1)}px)`;
 		});
 	};
 
@@ -258,10 +286,19 @@ export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} 
 	}) : null;
 	// auto-rotate turned on again (the editor stops it while a hotspot is placed)
 	const switched = new win.MutationObserver(schedule);
+	// a hotspot's text opens on hover and focus: the labels move off it, and back once it has faded out
+	const onHotspot = event => {
+		if (event.target instanceof win.Element && event.target.closest('.softicon-model-viewer__hotspot')) {
+			schedule();
+			win.setTimeout(schedule, 200);
+		}
+	};
+	const HOTSPOT_EVENTS = ['pointerover', 'pointerout', 'focusin', 'focusout'];
 
 	viewer.append(...corners, svg, ...Object.values(tags), ...(toggle ? [toggle] : []));
 	viewer.addEventListener('load', measure);
 	viewer.addEventListener('camera-change', schedule);
+	HOTSPOT_EVENTS.forEach(type => viewer.addEventListener(type, onHotspot));
 	toggle?.addEventListener('click', onToggle);
 	resized?.observe(viewer);
 	seen?.observe(viewer);
@@ -271,6 +308,7 @@ export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} 
 	const remove = () => {
 		viewer.removeEventListener('load', measure);
 		viewer.removeEventListener('camera-change', schedule);
+		HOTSPOT_EVENTS.forEach(type => viewer.removeEventListener(type, onHotspot));
 		resized?.disconnect();
 		seen?.disconnect();
 		switched.disconnect();
