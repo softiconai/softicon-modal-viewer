@@ -19,7 +19,7 @@ const SOFTICON_MODEL_VIEWER_WC_TYPES = array( 'model/gltf-binary', 'model/gltf+j
  * The 3D settings of a product, or null when it has no usable model.
  *
  * @param int $product_id Product ID.
- * @return array|null url, poster, ar.
+ * @return array|null url, poster, ar, alt, hotspots, labels, variants, dimensions.
  */
 function softicon_model_viewer_wc_model( $product_id ) {
 	$product = $product_id ? wc_get_product( $product_id ) : null;
@@ -37,13 +37,58 @@ function softicon_model_viewer_wc_model( $product_id ) {
 	$poster    = $poster_id && wp_attachment_is_image( $poster_id ) ? wp_get_attachment_image_url( $poster_id, 'large' ) : '';
 
 	return array(
-		'url'      => $url,
-		'poster'   => $poster ? $poster : '',
-		'ar'       => 'no' !== $product->get_meta( '_softicon_model_viewer_ar' ),
-		'alt'      => $product->get_name(),
-		'hotspots' => softicon_model_viewer_wc_hotspots( $product ),
-		'labels'   => 'no' !== $product->get_meta( '_softicon_model_viewer_hotspot_labels' ),
-		'variants' => softicon_model_viewer_model_variants( $model_id ),
+		'url'        => $url,
+		'poster'     => $poster ? $poster : '',
+		'ar'         => 'no' !== $product->get_meta( '_softicon_model_viewer_ar' ),
+		'alt'        => $product->get_name(),
+		'hotspots'   => softicon_model_viewer_wc_hotspots( $product ),
+		'labels'     => 'no' !== $product->get_meta( '_softicon_model_viewer_hotspot_labels' ),
+		'variants'   => softicon_model_viewer_model_variants( $model_id ),
+		'dimensions' => softicon_model_viewer_wc_dimensions( $product ),
+	);
+}
+
+/**
+ * The dimensions overlay of a product: the store's unit, and its Shipping tab sizes when it uses them.
+ *
+ * A variable product uses its own (parent) sizes, not a variation's.
+ *
+ * @param WC_Product $product Product.
+ * @return array|null unit and values (width, height, depth in metres, or empty to show the measured sizes); null when off.
+ */
+function softicon_model_viewer_wc_dimensions( $product ) {
+	if ( 'yes' !== $product->get_meta( '_softicon_model_viewer_dimensions' ) ) {
+		return null;
+	}
+
+	// the store's unit; yards show as feet and inches
+	$unit = get_option( 'woocommerce_dimension_unit', 'cm' );
+	/**
+	 * The unit a product's dimensions show in: cm, mm, m, in or ft.
+	 *
+	 * @param string $unit       The store's dimension unit, yd as ft.
+	 * @param int    $product_id Product ID.
+	 */
+	$unit = apply_filters( 'softicon_model_viewer_wc_dimension_unit', 'yd' === $unit ? 'ft' : $unit, $product->get_id() );
+
+	// length, width and height from the Shipping tab, all three or none
+	$values = array();
+	if ( 'yes' === $product->get_meta( '_softicon_model_viewer_dimensions_wc' ) ) {
+		$sizes = array(
+			'width'  => floatval( $product->get_width() ),
+			'height' => floatval( $product->get_height() ),
+			'depth'  => floatval( $product->get_length() ),
+		);
+		if ( min( $sizes ) > 0 ) {
+			foreach ( $sizes as $key => $size ) {
+				$values[ $key ] = wc_get_dimension( $size, 'm' );
+			}
+		}
+	}
+
+	return array(
+		'unit'   => $unit,
+		'values' => $values,
 	);
 }
 
@@ -282,6 +327,8 @@ function softicon_model_viewer_wc_panel() {
 	$ar       = $product_object ? $product_object->get_meta( '_softicon_model_viewer_ar' ) : '';
 	$hotspots = $product_object ? softicon_model_viewer_wc_hotspots( $product_object ) : array();
 	$labels   = $product_object ? $product_object->get_meta( '_softicon_model_viewer_hotspot_labels' ) : '';
+	$sizes    = $product_object ? $product_object->get_meta( '_softicon_model_viewer_dimensions' ) : '';
+	$sizes_wc = $product_object ? $product_object->get_meta( '_softicon_model_viewer_dimensions_wc' ) : '';
 	$url      = $model && in_array( get_post_mime_type( $model ), SOFTICON_MODEL_VIEWER_WC_TYPES, true ) ? wp_get_attachment_url( $model ) : '';
 	$variants = $url ? softicon_model_viewer_model_variants( $model ) : array();
 	?>
@@ -297,6 +344,26 @@ function softicon_model_viewer_wc_panel() {
 					'label'       => __( 'View in your room', 'softicon-model-viewer' ),
 					'description' => __( 'Show the augmented reality button on phones and tablets that support it.', 'softicon-model-viewer' ),
 					'value'       => 'no' === $ar ? 'no' : 'yes',
+				)
+			);
+
+			woocommerce_wp_checkbox(
+				array(
+					'id'          => 'softicon_model_viewer_dimensions',
+					'label'       => __( 'Show dimensions', 'softicon-model-viewer' ),
+					'description' => __( 'Lines along the model with its width, height and depth. The sizes are read from the model, so it must be made at its real size, the same size AR places in a room.', 'softicon-model-viewer' ),
+					'value'       => 'yes' === $sizes ? 'yes' : 'no',
+				)
+			);
+
+			// only with "Show dimensions" (build/woocommerce/admin.js shows and hides it)
+			woocommerce_wp_checkbox(
+				array(
+					'id'            => 'softicon_model_viewer_dimensions_wc',
+					'label'         => __( 'Use the product\'s dimensions from the Shipping tab', 'softicon-model-viewer' ),
+					'description'   => __( 'The labels show the length, width and height from the Shipping tab instead, when all three are filled in; the longer side goes on the longer edge of the model. Often those are the size of the box it ships in, not of the product. A variable product uses its own sizes, not a variation\'s.', 'softicon-model-viewer' ),
+					'value'         => 'yes' === $sizes_wc ? 'yes' : 'no',
+					'wrapper_class' => 'yes' === $sizes ? '' : 'hidden',
 				)
 			);
 			?>
@@ -355,6 +422,9 @@ function softicon_model_viewer_wc_save( $product ) {
 	$poster = isset( $_POST['softicon_model_viewer_poster'] ) ? absint( wp_unslash( $_POST['softicon_model_viewer_poster'] ) ) : 0;
 	$ar     = isset( $_POST['softicon_model_viewer_ar'] ) ? 'yes' : 'no';
 	$labels = isset( $_POST['softicon_model_viewer_hotspot_labels'] ) ? 'yes' : 'no';
+	// the dimensions overlay, and whether its labels use the Shipping tab sizes
+	$sizes    = isset( $_POST['softicon_model_viewer_dimensions'] ) ? 'yes' : 'no';
+	$sizes_wc = isset( $_POST['softicon_model_viewer_dimensions_wc'] ) ? 'yes' : 'no';
 	// a JSON list from the hotspot editor; every field is checked below
 	$hotspots = isset( $_POST['softicon_model_viewer_hotspots'] ) ? json_decode( wp_unslash( $_POST['softicon_model_viewer_hotspots'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded JSON; each field is sanitized below.
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
@@ -372,6 +442,8 @@ function softicon_model_viewer_wc_save( $product ) {
 	}
 
 	$product->update_meta_data( '_softicon_model_viewer_ar', $ar );
+	$product->update_meta_data( '_softicon_model_viewer_dimensions', $sizes );
+	$product->update_meta_data( '_softicon_model_viewer_dimensions_wc', $sizes_wc );
 
 	// hotspots sit on the model, so they go with it
 	$clean = array();
@@ -455,7 +527,9 @@ function softicon_model_viewer_wc_markup( $product_id, $place = 'product' ) {
 
 	// a password-protected product keeps its model behind the password, in shop lists too
 	$model = softicon_model_viewer_wc_model( $product_id );
-	if ( ! $model || isset( $done[ $product_id ] ) || post_password_required( $product_id ) ) {
+	// not for a product visitors cannot open (a draft or private one in a Single Product block)
+	if ( ! $model || isset( $done[ $product_id ] ) || post_password_required( $product_id )
+		|| ( ! is_post_publicly_viewable( $product_id ) && ! current_user_can( 'read_post', $product_id ) ) ) {
 		return '';
 	}
 	$done[ $product_id ] = true;
@@ -505,7 +579,7 @@ function softicon_model_viewer_wc_markup( $product_id, $place = 'product' ) {
 		<dialog class="softicon-model-viewer-wc__dialog" aria-label="<?php echo esc_attr( $label ); ?>">
 			<button type="button" class="softicon-model-viewer-wc__close" aria-label="<?php esc_attr_e( 'Close', 'softicon-model-viewer' ); ?>">&times;</button>
 			<figure class="wp-block-softicon-model-viewer">
-				<model-viewer data-src="<?php echo esc_url( $model['url'] ); ?>" alt="<?php echo esc_attr( $model['alt'] ); ?>"<?php echo $model['poster'] ? ' poster="' . esc_url( $model['poster'] ) . '"' : ''; ?> camera-controls auto-rotate touch-action="pan-y" environment-image="neutral" shadow-intensity="1"<?php echo $model['ar'] ? ' ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"' . softicon_model_viewer_ar_qr_attr() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_ar_qr_attr(). ?>>
+				<model-viewer data-src="<?php echo esc_url( $model['url'] ); ?>" alt="<?php echo esc_attr( $model['alt'] ); ?>"<?php echo $model['poster'] ? ' poster="' . esc_url( $model['poster'] ) . '"' : ''; ?> camera-controls auto-rotate touch-action="pan-y" environment-image="neutral" shadow-intensity="1"<?php echo $model['ar'] ? ' ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"' . softicon_model_viewer_ar_qr_attr() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_ar_qr_attr(). ?><?php echo $model['dimensions'] ? softicon_model_viewer_dimensions_attr( $model['dimensions']['unit'], true, $model['dimensions']['values'] ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_dimensions_attr(). ?>>
 					<?php echo softicon_model_viewer_hotspots_html( $model['hotspots'], $model['labels'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_hotspots_html(). ?>
 					<?php if ( $model['ar'] ) : ?>
 						<button type="button" slot="ar-button" class="softicon-model-viewer__ar">

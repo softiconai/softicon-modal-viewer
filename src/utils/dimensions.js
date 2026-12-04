@@ -49,7 +49,8 @@ export const formatLength = (metres, unit = 'cm', lang = '') => {
 	return withUnit(value, name, 'meter' === name ? 2 : ('millimeter' !== name && value < 10 ? 1 : 0), lang);
 };
 
-// the options saved by render.php: { unit, button, labels: { button, width, height, depth } }
+// the options saved by render.php or the WooCommerce product: { unit, button, labels: { button, width, height, depth },
+// values: { width, height, depth } } (values only from the product's Shipping tab)
 export const readDimensions = viewer => {
 	try {
 		return JSON.parse(viewer.dataset.dimensions) || {};
@@ -69,11 +70,19 @@ const STOPS = [0.5, 0.35, 0.65, 0.2, 0.8];
 // two boxes { x, y, w, h } that overlap, with a little room between them
 const overlap = (a, b) => a.x < b.x + b.w + 4 && b.x < a.x + a.w + 4 && a.y < b.y + b.h + 4 && b.y < a.y + a.h + 4;
 
-// draws the overlay on a viewer and returns a function that takes it off again; a second call keeps the first one
-export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} } = {}) => {
+// draws the overlay on a viewer and returns a function that takes it off again; a second call keeps the first one.
+// values (metres) are shown on the labels instead of the measured sizes, the lines still follow the model;
+// avoid: more elements the labels keep off (outside the viewer, over it), or a function that returns them
+export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {}, values = null, avoid = null } = {}) => {
 	if (overlays.has(viewer)) {
 		return overlays.get(viewer);
 	}
+	// drawn already by another script with its own copy of this file (the block's view.js and the WooCommerce one on one page)
+	if (viewer.querySelector(`:scope > .${PREFIX}-lines`)) {
+		return () => {};
+	}
+	// all three sizes or none
+	const given = values && ['width', 'height', 'depth'].every(axis => Number.isFinite(values[axis]) && values[axis] > 0) ? values : null;
 	// the editor's viewer is in the canvas iframe, and model-viewer only takes elements made by its own document
 	const doc = viewer.ownerDocument;
 	const win = doc.defaultView;
@@ -202,9 +211,10 @@ export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} 
 		const height = viewer.clientHeight;
 		const origin = viewer.getBoundingClientRect();
 		const blocked = [];
-		viewer.querySelectorAll(OBSTACLES).forEach(element => {
-			const r = element.getBoundingClientRect();
-			if (r.width && r.height && 'hidden' !== win.getComputedStyle(element).visibility) {
+		const extra = ('function' === typeof avoid ? avoid() : avoid) || [];
+		[...viewer.querySelectorAll(OBSTACLES), ...extra].forEach(element => {
+			const r = element?.getBoundingClientRect();
+			if (r?.width && r.height && 'hidden' !== win.getComputedStyle(element).visibility) {
 				blocked.push({ x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height });
 			}
 		});
@@ -220,7 +230,8 @@ export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} 
 
 		// each label on its line, kept inside the viewer: the middle, or the first place nearer an end that is clear
 		// of the buttons, the hotspots and the labels placed before it; when the whole line is covered (a short line
-		// under the AR button), just past what covers its middle; the middle when nothing is clear
+		// under the AR button, a model panned into a corner), the clear place beside one of them nearest the middle;
+		// the middle when nothing is clear
 		SEGMENTS.forEach(([axis], i) => {
 			const [w, h] = boxes[i];
 			const fit = (x, y) => ({ x: Math.max(MARGIN, Math.min(width - w - MARGIN, x)), y: Math.max(MARGIN, Math.min(height - h - MARGIN, y)), w, h });
@@ -229,8 +240,9 @@ export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} 
 			const middle = at(0.5);
 			let box = STOPS.map(at).find(clear);
 			if (!box) {
-				const cover = blocked.find(other => overlap(middle, other));
-				box = [fit(middle.x, cover.y - h - 6), fit(middle.x, cover.y + cover.h + 6), fit(cover.x - w - 6, middle.y), fit(cover.x + cover.w + 6, middle.y)].find(clear) || middle;
+				const away = spot => Math.hypot(spot.x - middle.x, spot.y - middle.y);
+				box = blocked.flatMap(other => [fit(middle.x, other.y - h - 6), fit(middle.x, other.y + other.h + 6), fit(other.x - w - 6, middle.y), fit(other.x + other.w + 6, middle.y)])
+					.filter(clear).sort((a, b) => away(a) - away(b))[0] || middle;
 			}
 			blocked.push(box);
 			tags[axis].style.transform = `translate(${box.x.toFixed(1)}px, ${box.y.toFixed(1)}px)`;
@@ -262,8 +274,18 @@ export const addDimensions = (viewer, { unit = 'cm', button = true, labels = {} 
 		size = box.x > 0 || box.y > 0 || box.z > 0 ? { x: box.x, y: box.y, z: box.z } : null;
 		if (size) {
 			center = viewer.getBoundingBoxCenter();
+			// given sizes: height stays up, the longer of the two others on the model's longer side (shops enter
+			// a sofa's length as its long side, the box's width), width on x when both sides are as long
+			const shown = { x: size.x, y: size.y, z: size.z };
+			if (given) {
+				const long = Math.max(given.width, given.depth);
+				const short = Math.min(given.width, given.depth);
+				shown.y = given.height;
+				shown.x = size.x === size.z ? given.width : (size.x > size.z ? long : short);
+				shown.z = size.x === size.z ? given.depth : (size.x > size.z ? short : long);
+			}
 			SEGMENTS.forEach(([axis, key]) => {
-				tags[axis].lastChild.textContent = formatLength(size[key], unit, lang);
+				tags[axis].lastChild.textContent = formatLength(shown[key], unit, lang);
 			});
 		}
 		side = '';

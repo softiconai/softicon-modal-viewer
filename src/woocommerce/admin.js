@@ -50,6 +50,10 @@ document.querySelectorAll('.softicon-model-viewer-wc-media').forEach(field => {
 	});
 });
 
+// "Use the product's dimensions from the Shipping tab" only with "Show dimensions"
+const dimensions = document.getElementById('softicon_model_viewer_dimensions');
+dimensions?.addEventListener('change', () => document.querySelector('.softicon_model_viewer_dimensions_wc_field')?.classList.toggle('hidden', !dimensions.checked));
+
 // the hotspots of the product's model: "Add hotspot", then a click on the model places one; the list names them.
 // Everything goes into one hidden field as JSON, checked again by softicon_model_viewer_wc_save().
 const box = document.querySelector('.softicon-model-viewer-wc-hotspots');

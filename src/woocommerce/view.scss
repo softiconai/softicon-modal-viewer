@@ -72,6 +72,12 @@
 	}
 }
 
+// the dimensions button (src/utils/dimensions.js) goes under the close button, lined up with it
+.softicon-model-viewer-wc__dialog .wp-block-softicon-model-viewer .softicon-model-viewer__dim-toggle {
+	top: 64px;
+	right: 12px;
+}
+
 // gallery mode: the model in the product gallery, so the button below is not needed
 .softicon-model-viewer-wc.is-in-gallery {
 	display: none;

@@ -1,5 +1,6 @@
 import './view.scss';
 import { setupArQr } from '../utils/ar-qr';
+import { addDimensions, readDimensions } from '../utils/dimensions';
 
 // "View in your room" on a computer: a QR code that opens the product on a phone
 setupArQr();
@@ -105,10 +106,18 @@ const setupGallery = (box, gallery) => {
 };
 
 document.querySelectorAll('[data-softicon-model-viewer-wc]').forEach(box => {
-	viewers.set(box, box.querySelector('model-viewer'));
+	const viewer = box.querySelector('model-viewer');
+	const gallery = 'gallery' === box.dataset.display ? galleryFor(box) : null;
+	viewers.set(box, viewer);
+	// width, height and depth when the product turns them on; drawn once the model loads (on open), and the
+	// viewer is only moved, never made again, so once per viewer. The labels keep off the popup's close button
+	// and the gallery's photos/3D switch, which sit over the model from outside it
+	if (viewer?.hasAttribute('data-dimensions')) {
+		const close = box.querySelector('.softicon-model-viewer-wc__close');
+		addDimensions(viewer, { ...readDimensions(viewer), avoid: () => [close, gallery?.querySelector(':scope > .softicon-model-viewer-wc__switch')] });
+	}
 	setupPopup(box);
 
-	const gallery = 'gallery' === box.dataset.display ? galleryFor(box) : null;
 	if (gallery) {
 		setupGallery(box, gallery);
 		return;
