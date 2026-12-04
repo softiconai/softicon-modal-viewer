@@ -2,10 +2,10 @@ import { __ } from '@wordpress/i18n';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { Button, ExternalLink, RangeControl, SelectControl, TextareaControl, TextControl } from '@wordpress/components';
 import { FieldHead, HelpCards, Panel, Reset, ToggleRow } from '../../../../vendor/softicon-tools/components/Panels';
-import { helpCards, WEBSITE_URL, WHATS_NEW_URL } from '../../../../utils/options';
+import { dimensionUnits, helpCards, WEBSITE_URL, WHATS_NEW_URL } from '../../../../utils/options';
 
 const General = ({ attributes, setAttributes, placing, setPlacing, animations, variants }) => {
-	const { url, alt, posterUrl, posterId, cameraControls, autoRotate, interactionPrompt, ar, arLabel, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, arQr, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons } = attributes;
+	const { url, alt, posterUrl, posterId, cameraControls, autoRotate, interactionPrompt, ar, arLabel, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, arQr, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons, dimensions, dimensionUnit, dimensionButton } = attributes;
 	const set = key => val => setAttributes({ [key]: val });
 	// one hotspot changed or removed, the others kept in their order
 	const editHotspot = (id, changes) => setAttributes({ hotspots: hotspots.map(h => (h.id === id ? { ...h, ...changes } : h)) });
@@ -128,6 +128,19 @@ const General = ({ attributes, setAttributes, placing, setPlacing, animations, v
 			</div>)}
 
 			{!!hotspots.length && <ToggleRow label={__('Always show labels', 'softicon-model-viewer')} tip={__('Off: only the numbers show, and the label opens with the text.', 'softicon-model-viewer')} checked={hotspotLabels} onChange={set('hotspotLabels')} />}
+		</Panel>
+
+		<Panel id='dimensions' title={__('Dimensions', 'softicon-model-viewer')} badge={__('New', 'softicon-model-viewer')}>
+			<ToggleRow label={__('Show width, height and depth', 'softicon-model-viewer')} tip={__('Lines along the model with its size on each. The sizes are read from the model, so it must be made at its real size, the same size AR places in a room.', 'softicon-model-viewer')} checked={dimensions} onChange={set('dimensions')} />
+
+			{dimensions && <>
+				<div>
+					<FieldHead label={__('Unit', 'softicon-model-viewer')} />
+					<SelectControl label={__('Unit', 'softicon-model-viewer')} hideLabelFromVision value={dimensionUnit} options={dimensionUnits} onChange={set('dimensionUnit')} __next40pxDefaultSize __nextHasNoMarginBottom />
+				</div>
+
+				<ToggleRow label={__('Show/hide button', 'softicon-model-viewer')} tip={__('A ruler button on the model lets visitors hide the dimensions and show them again. Off: they always show.', 'softicon-model-viewer')} checked={dimensionButton} onChange={set('dimensionButton')} />
+			</>}
 		</Panel>
 	</>;
 };

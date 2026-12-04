@@ -9,6 +9,7 @@ import Settings from './Settings/Settings';
 import { blockIcon } from '../../utils/icons';
 import { ACCEPT, ALLOWED_TYPES, TUTORIAL_URL } from '../../utils/options';
 import { Hotspots, newHotspot, pointAt } from '../../utils/hotspots';
+import { addDimensions } from '../../utils/dimensions';
 
 // The viewer library sits next to the build folder; the editor canvas is an iframe, so it may need loading there too.
 const LIBRARY_URL = document.currentScript ? new URL('../vendor/model-viewer/model-viewer.min.js', document.currentScript.src).href : '';
@@ -69,7 +70,7 @@ const useAnimations = viewer => {
 };
 
 const Edit = ({ attributes, setAttributes, isSelected }) => {
-	const { url, id, alt, posterUrl, caption, height, cameraControls, autoRotate, interactionPrompt, exposure, shadowIntensity, environment, environmentImageUrl, skybox, skyboxHeight, cameraOrbit, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons } = attributes;
+	const { url, id, alt, posterUrl, caption, height, cameraControls, autoRotate, interactionPrompt, exposure, shadowIntensity, environment, environmentImageUrl, skybox, skyboxHeight, cameraOrbit, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons, dimensions, dimensionUnit, dimensionButton } = attributes;
 	// "Add hotspot" was clicked: the next click on the model places it
 	const [placing, setPlacing] = useState(false);
 	const [viewer, setViewer] = useState(null);
@@ -87,6 +88,23 @@ const Edit = ({ attributes, setAttributes, isSelected }) => {
 			playAnimation();
 		}
 	}, [viewer, animations, animationAutoplay, animationName, animationLoop, placing]); // eslint-disable-line react-hooks/exhaustive-deps
+
+	// width, height and depth, drawn by the same code as on the site; a new model (another url) is a new viewer
+	useEffect(() => {
+		if (!viewer || !dimensions) {
+			return;
+		}
+		return addDimensions(viewer, {
+			unit: dimensionUnit,
+			button: dimensionButton,
+			labels: {
+				button: __('Dimensions', 'softicon-model-viewer'),
+				width: __('Width', 'softicon-model-viewer'),
+				height: __('Height', 'softicon-model-viewer'),
+				depth: __('Depth', 'softicon-model-viewer')
+			}
+		});
+	}, [viewer, dimensions, dimensionUnit, dimensionButton]);
 	const libraryRef = useViewerLibrary();
 	// a block installed from the inserter's search gets these only in the top window
 	const assetsRef = useIframeAssets(['softicon-model-viewer-style-css', 'softicon-model-viewer-editor-style-css']);

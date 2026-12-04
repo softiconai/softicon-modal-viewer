@@ -6,7 +6,7 @@
 	"title": "3D Model Viewer",
 	"category": "media",
 	"description": "Show an interactive 3D model that visitors can rotate, zoom and place in their own room with augmented reality.",
-	"keywords": [ "3d", "model viewer", "3d viewer", "glb", "gltf", "ar", "augmented reality", "product", "hotspot", "animation", "qr code", "fullscreen", "variants" ],
+	"keywords": [ "3d", "model viewer", "3d viewer", "glb", "gltf", "ar", "augmented reality", "product", "hotspot", "animation", "qr code", "fullscreen", "variants", "dimensions" ],
 	"textdomain": "softicon-model-viewer",
 	"attributes": {
 		"url": { "type": "string", "default": "" },
@@ -42,7 +42,10 @@
 		"autoRotateDelay": { "type": "number", "default": 3 },
 		"fullscreen": { "type": "boolean", "default": false },
 		"variantName": { "type": "string", "default": "" },
-		"variantButtons": { "type": "boolean", "default": false }
+		"variantButtons": { "type": "boolean", "default": false },
+		"dimensions": { "type": "boolean", "default": false },
+		"dimensionUnit": { "type": "string", "enum": [ "cm", "mm", "m", "in", "ft" ], "default": "cm" },
+		"dimensionButton": { "type": "boolean", "default": true }
 	},
 	"supports": {
 		"align": [ "wide", "full" ],

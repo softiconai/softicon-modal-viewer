@@ -27,6 +27,15 @@ export const environments = [
 	{ label: __('Classic', 'softicon-model-viewer'), value: 'legacy', icon: icons.classicLight }
 ];
 
+// the units the dimensions show in (the same list as block.json and includes/dimensions.php)
+export const dimensionUnits = [
+	{ label: __('Centimetres (cm)', 'softicon-model-viewer'), value: 'cm' },
+	{ label: __('Millimetres (mm)', 'softicon-model-viewer'), value: 'mm' },
+	{ label: __('Metres (m)', 'softicon-model-viewer'), value: 'm' },
+	{ label: __('Inches (in)', 'softicon-model-viewer'), value: 'in' },
+	{ label: __('Feet and inches (5′ 11″)', 'softicon-model-viewer'), value: 'ft' }
+];
+
 // the cards in the Help panel
 export const helpCards = [
 	{ href: TUTORIAL_URL, label: __('Video tutorial', 'softicon-model-viewer'), icon: shared.video },

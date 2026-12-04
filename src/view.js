@@ -1,6 +1,7 @@
-// the block on the page: its animation and play/pause button, full screen, color buttons and the AR QR code
+// the block on the page: its animation and play/pause button, full screen, color buttons, dimensions and the AR QR code
 // listens on the document, so viewers added later (Elementor's preview, a popup) work too
 import { setupArQr } from './utils/ar-qr';
+import { addDimensions, readDimensions } from './utils/dimensions';
 
 const VIEWER = '.wp-block-softicon-model-viewer model-viewer';
 
@@ -82,6 +83,10 @@ const show = (viewer, playing) => {
 
 const ready = viewer => {
 	addVariantButtons(viewer);
+	// width, height and depth, only when the block turns them on; measured again on each load by addDimensions
+	if (viewer.hasAttribute('data-dimensions')) {
+		addDimensions(viewer, readDimensions(viewer));
+	}
 	// a viewer added after this script ran (Elementor's preview)
 	if (fullscreenOf(viewer) && canFullscreen) {
 		fullscreenOf(viewer).hidden = false;

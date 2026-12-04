@@ -72,6 +72,9 @@ require_once __DIR__ . '/includes/hotspots.php';
 // The QR code for "View in your room" on computers, for the block and the WooCommerce popup.
 require_once __DIR__ . '/includes/ar-qr.php';
 
+// The width, height and depth of the model, for the block and the WooCommerce popup.
+require_once __DIR__ . '/includes/dimensions.php';
+
 // A 3D model per WooCommerce product; its hooks only run when WooCommerce does.
 require_once __DIR__ . '/includes/woocommerce.php';
 

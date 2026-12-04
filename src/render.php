@@ -116,6 +116,10 @@ foreach ( $softicon_model_viewer_attrs as $softicon_model_viewer_name => $softic
 }
 $softicon_model_viewer_html .= $softicon_model_viewer_flags ? ' ' . implode( ' ', $softicon_model_viewer_flags ) : '';
 $softicon_model_viewer_html .= $softicon_model_viewer_qr;
+// width, height and depth, drawn by view.js once the model has loaded (includes/dimensions.php)
+if ( ! empty( $attributes['dimensions'] ) ) {
+	$softicon_model_viewer_html .= softicon_model_viewer_dimensions_attr( isset( $attributes['dimensionUnit'] ) ? $attributes['dimensionUnit'] : 'cm', ! isset( $attributes['dimensionButton'] ) || $attributes['dimensionButton'] );
+}
 
 // hotspots, drawn by includes/hotspots.php (shared with the WooCommerce popup)
 $softicon_model_viewer_hotspots = softicon_model_viewer_hotspots_html( isset( $attributes['hotspots'] ) ? $attributes['hotspots'] : array(), ! isset( $attributes['hotspotLabels'] ) || (bool) $attributes['hotspotLabels'] );
