@@ -19,7 +19,7 @@ const SOFTICON_MODEL_VIEWER_WC_TYPES = array( 'model/gltf-binary', 'model/gltf+j
  * The 3D settings of a product, or null when it has no usable model.
  *
  * @param int $product_id Product ID.
- * @return array|null url, poster, ar, alt, hotspots, labels, variants, dimensions.
+ * @return array|null url, poster, ar, wall, alt, hotspots, labels, variants, dimensions, models.
  */
 function softicon_model_viewer_wc_model( $product_id ) {
 	$product = $product_id ? wc_get_product( $product_id ) : null;
@@ -29,6 +29,12 @@ function softicon_model_viewer_wc_model( $product_id ) {
 
 	$model_id = absint( $product->get_meta( '_softicon_model_viewer_model' ) );
 	$url      = $model_id && in_array( get_post_mime_type( $model_id ), SOFTICON_MODEL_VIEWER_WC_TYPES, true ) ? wp_get_attachment_url( $model_id ) : '';
+	$models   = softicon_model_viewer_wc_variation_models( $product );
+	// only the variations have models: the first one shows until shoppers choose
+	$own = (bool) $url;
+	if ( ! $url && $models ) {
+		$url = reset( $models );
+	}
 	if ( ! $url ) {
 		return null;
 	}
@@ -40,12 +46,47 @@ function softicon_model_viewer_wc_model( $product_id ) {
 		'url'        => $url,
 		'poster'     => $poster ? $poster : '',
 		'ar'         => 'no' !== $product->get_meta( '_softicon_model_viewer_ar' ),
+		'wall'       => 'wall' === $product->get_meta( '_softicon_model_viewer_ar_placement' ),
 		'alt'        => $product->get_name(),
-		'hotspots'   => softicon_model_viewer_wc_hotspots( $product ),
+		// hotspots and material variants belong to the product's own model
+		'hotspots'   => $own ? softicon_model_viewer_wc_hotspots( $product ) : array(),
 		'labels'     => 'no' !== $product->get_meta( '_softicon_model_viewer_hotspot_labels' ),
-		'variants'   => softicon_model_viewer_model_variants( $model_id ),
+		'variants'   => $own ? softicon_model_viewer_model_variants( $model_id ) : array(),
 		'dimensions' => softicon_model_viewer_wc_dimensions( $product ),
+		'models'     => $models,
 	);
+}
+
+/**
+ * The 3D models of a variable product's variations, by variation ID.
+ *
+ * @param WC_Product $product Product.
+ * @return array Model URLs keyed by variation ID; empty for other product types.
+ */
+function softicon_model_viewer_wc_variation_models( $product ) {
+	if ( ! $product->is_type( 'variable' ) ) {
+		return array();
+	}
+	$models = array();
+	// enabled variations only, like the ones WooCommerce offers shoppers
+	foreach ( $product->get_visible_children() as $variation_id ) {
+		$url = softicon_model_viewer_wc_variation_model_url( $variation_id );
+		if ( $url ) {
+			$models[ $variation_id ] = $url;
+		}
+	}
+	return $models;
+}
+
+/**
+ * The 3D model URL of one variation, or an empty string.
+ *
+ * @param int $variation_id Variation ID.
+ * @return string
+ */
+function softicon_model_viewer_wc_variation_model_url( $variation_id ) {
+	$model_id = absint( get_post_meta( $variation_id, '_softicon_model_viewer_model', true ) );
+	return $model_id && in_array( get_post_mime_type( $model_id ), SOFTICON_MODEL_VIEWER_WC_TYPES, true ) ? (string) wp_get_attachment_url( $model_id ) : '';
 }
 
 /**
@@ -291,13 +332,14 @@ add_filter( 'woocommerce_product_data_tabs', 'softicon_model_viewer_wc_tab' );
  * @param int    $id       Selected attachment ID.
  * @param string $type     "model" or "image".
  * @param string $help     Help text under the field.
+ * @param string $wrapper  Classes of the field's paragraph: the product tab's, or a variation row's.
  */
-function softicon_model_viewer_wc_media_field( $name, $label, $id, $type, $help ) {
+function softicon_model_viewer_wc_media_field( $name, $label, $id, $type, $help, $wrapper = 'form-field' ) {
 	$url     = $id ? wp_get_attachment_url( $id ) : '';
 	$choose  = 'image' === $type ? __( 'Choose image', 'softicon-model-viewer' ) : __( 'Choose model', 'softicon-model-viewer' );
 	$replace = 'image' === $type ? __( 'Replace image', 'softicon-model-viewer' ) : __( 'Replace model', 'softicon-model-viewer' );
 	?>
-	<p class="form-field softicon-model-viewer-wc-media" data-type="<?php echo esc_attr( $type ); ?>">
+	<p class="<?php echo esc_attr( $wrapper ); ?> softicon-model-viewer-wc-media" data-type="<?php echo esc_attr( $type ); ?>">
 		<label><?php echo esc_html( $label ); ?></label>
 		<span class="softicon-model-viewer-wc-media__field">
 			<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo $url ? esc_attr( $id ) : ''; ?>" />
@@ -325,6 +367,7 @@ function softicon_model_viewer_wc_panel() {
 	$model  = $product_object ? absint( $product_object->get_meta( '_softicon_model_viewer_model' ) ) : 0;
 	$poster = $product_object ? absint( $product_object->get_meta( '_softicon_model_viewer_poster' ) ) : 0;
 	$ar       = $product_object ? $product_object->get_meta( '_softicon_model_viewer_ar' ) : '';
+	$wall     = $product_object ? 'wall' === $product_object->get_meta( '_softicon_model_viewer_ar_placement' ) : false;
 	$hotspots = $product_object ? softicon_model_viewer_wc_hotspots( $product_object ) : array();
 	$labels   = $product_object ? $product_object->get_meta( '_softicon_model_viewer_hotspot_labels' ) : '';
 	$sizes    = $product_object ? $product_object->get_meta( '_softicon_model_viewer_dimensions' ) : '';
@@ -336,6 +379,13 @@ function softicon_model_viewer_wc_panel() {
 		<div class="options_group">
 			<?php
 			softicon_model_viewer_wc_media_field( 'softicon_model_viewer_model', __( 'Model', 'softicon-model-viewer' ), $model, 'model', __( 'A GLB or glTF file. It then shows on the product page.', 'softicon-model-viewer' ) );
+			// "Make it smaller" and "Convert a file" for the model above, drawn by build/woocommerce/admin.js; not on the variations' own models
+			printf(
+				'<div class="form-field softicon-model-viewer-wc-tools"><div class="softicon-model-viewer-wc-tools__buttons" data-id="%1$s" data-url="%2$s"></div><span class="description">%3$s</span></div>',
+				esc_attr( $url ? $model : '' ),
+				esc_url( $url ),
+				esc_html__( 'Make it smaller: a lighter copy that opens faster, also in AR; the original stays in the media library. Convert: use an STL, OBJ or FBX file you already have; for an OBJ, choose its .mtl file and texture images with it.', 'softicon-model-viewer' )
+			);
 			softicon_model_viewer_wc_media_field( 'softicon_model_viewer_poster', __( 'Poster image', 'softicon-model-viewer' ), $poster, 'image', __( 'Optional. Shown while the model loads.', 'softicon-model-viewer' ) );
 
 			woocommerce_wp_checkbox(
@@ -344,6 +394,22 @@ function softicon_model_viewer_wc_panel() {
 					'label'       => __( 'View in your room', 'softicon-model-viewer' ),
 					'description' => __( 'Show the augmented reality button on phones and tablets that support it.', 'softicon-model-viewer' ),
 					'value'       => 'no' === $ar ? 'no' : 'yes',
+				)
+			);
+
+			// only with "View in your room" (build/woocommerce/admin.js shows and hides it)
+			woocommerce_wp_select(
+				array(
+					'id'            => 'softicon_model_viewer_ar_placement',
+					'label'         => __( 'Place it on', 'softicon-model-viewer' ),
+					'description'   => __( 'Wall: for paintings, mirrors, TVs, clocks and wall lights. Shoppers hang it on their own wall, at its real size.', 'softicon-model-viewer' ),
+					'desc_tip'      => true,
+					'value'         => $wall ? 'wall' : 'floor',
+					'options'       => array(
+						'floor' => __( 'The floor or a table', 'softicon-model-viewer' ),
+						'wall'  => __( 'A wall', 'softicon-model-viewer' ),
+					),
+					'wrapper_class' => 'no' === $ar ? 'hidden' : '',
 				)
 			);
 
@@ -421,6 +487,7 @@ function softicon_model_viewer_wc_save( $product ) {
 	$model  = isset( $_POST['softicon_model_viewer_model'] ) ? absint( wp_unslash( $_POST['softicon_model_viewer_model'] ) ) : 0;
 	$poster = isset( $_POST['softicon_model_viewer_poster'] ) ? absint( wp_unslash( $_POST['softicon_model_viewer_poster'] ) ) : 0;
 	$ar     = isset( $_POST['softicon_model_viewer_ar'] ) ? 'yes' : 'no';
+	$wall   = isset( $_POST['softicon_model_viewer_ar_placement'] ) && 'wall' === sanitize_key( wp_unslash( $_POST['softicon_model_viewer_ar_placement'] ) );
 	$labels = isset( $_POST['softicon_model_viewer_hotspot_labels'] ) ? 'yes' : 'no';
 	// the dimensions overlay, and whether its labels use the Shipping tab sizes
 	$sizes    = isset( $_POST['softicon_model_viewer_dimensions'] ) ? 'yes' : 'no';
@@ -442,6 +509,12 @@ function softicon_model_viewer_wc_save( $product ) {
 	}
 
 	$product->update_meta_data( '_softicon_model_viewer_ar', $ar );
+	// only a wall is saved, so products from before keep the floor without a new field
+	if ( $wall ) {
+		$product->update_meta_data( '_softicon_model_viewer_ar_placement', 'wall' );
+	} else {
+		$product->delete_meta_data( '_softicon_model_viewer_ar_placement' );
+	}
 	$product->update_meta_data( '_softicon_model_viewer_dimensions', $sizes );
 	$product->update_meta_data( '_softicon_model_viewer_dimensions_wc', $sizes_wc );
 
@@ -560,6 +633,10 @@ function softicon_model_viewer_wc_markup( $product_id, $place = 'product' ) {
 	if ( ! $shop && $model['variants'] ) {
 		$data['data-variants'] = wp_json_encode( $model['variants'] );
 	}
+	// variations with their own model: the script swaps it when shoppers choose one
+	if ( ! $shop && $model['models'] ) {
+		$data['data-variation-models'] = '';
+	}
 
 	ob_start();
 	?>
@@ -579,7 +656,7 @@ function softicon_model_viewer_wc_markup( $product_id, $place = 'product' ) {
 		<dialog class="softicon-model-viewer-wc__dialog" aria-label="<?php echo esc_attr( $label ); ?>">
 			<button type="button" class="softicon-model-viewer-wc__close" aria-label="<?php esc_attr_e( 'Close', 'softicon-model-viewer' ); ?>">&times;</button>
 			<figure class="wp-block-softicon-model-viewer">
-				<model-viewer data-src="<?php echo esc_url( $model['url'] ); ?>" alt="<?php echo esc_attr( $model['alt'] ); ?>"<?php echo $model['poster'] ? ' poster="' . esc_url( $model['poster'] ) . '"' : ''; ?> camera-controls auto-rotate touch-action="pan-y" environment-image="neutral" shadow-intensity="1"<?php echo $model['ar'] ? ' ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"' . softicon_model_viewer_ar_qr_attr() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_ar_qr_attr(). ?><?php echo $model['dimensions'] ? softicon_model_viewer_dimensions_attr( $model['dimensions']['unit'], true, $model['dimensions']['values'] ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_dimensions_attr(). ?>>
+				<model-viewer data-src="<?php echo esc_url( $model['url'] ); ?>" alt="<?php echo esc_attr( $model['alt'] ); ?>"<?php echo $model['poster'] ? ' poster="' . esc_url( $model['poster'] ) . '"' : ''; ?> camera-controls auto-rotate touch-action="pan-y" environment-image="neutral" shadow-intensity="1"<?php echo $model['ar'] ? ' ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"' . ( $model['wall'] ? ' ar-placement="wall"' : '' ) . softicon_model_viewer_ar_qr_attr() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_ar_qr_attr(). ?><?php echo $model['dimensions'] ? softicon_model_viewer_dimensions_attr( $model['dimensions']['unit'], true, $model['dimensions']['values'] ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_dimensions_attr(). ?>>
 					<?php echo softicon_model_viewer_hotspots_html( $model['hotspots'], $model['labels'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in softicon_model_viewer_hotspots_html(). ?>
 					<?php if ( $model['ar'] ) : ?>
 						<button type="button" slot="ar-button" class="softicon-model-viewer__ar">
@@ -683,9 +760,19 @@ add_filter( 'render_block_woocommerce/product-image', 'softicon_model_viewer_wc_
  * @param WP_Post $variation      Variation post.
  */
 function softicon_model_viewer_wc_variation_field( $loop, $variation_data, $variation ) {
+	$own = absint( get_post_meta( $variation->ID, '_softicon_model_viewer_model', true ) );
+	softicon_model_viewer_wc_media_field(
+		'softicon_model_viewer_variation_model[' . $loop . ']',
+		__( '3D model of this variation', 'softicon-model-viewer' ),
+		$own && softicon_model_viewer_wc_variation_model_url( $variation->ID ) ? $own : 0,
+		'model',
+		__( 'Optional. A different model for this choice, such as a bigger sofa. Shoppers see it in the same place when they pick it; otherwise the product\'s model shows.', 'softicon-model-viewer' ),
+		'form-row form-row-full softicon-model-viewer-wc-media--variation'
+	);
+
 	$parent   = wc_get_product( $variation->post_parent );
 	$model_id = $parent ? absint( $parent->get_meta( '_softicon_model_viewer_model' ) ) : 0;
-	$variants = $model_id ? softicon_model_viewer_model_variants( $model_id ) : array();
+	$variants = $model_id && ! $own ? softicon_model_viewer_model_variants( $model_id ) : array();
 	if ( ! $variants ) {
 		return;
 	}
@@ -707,7 +794,7 @@ function softicon_model_viewer_wc_variation_field( $loop, $variation_data, $vari
 add_action( 'woocommerce_product_after_variable_attributes', 'softicon_model_viewer_wc_variation_field', 10, 3 );
 
 /**
- * Saves a variation's material variant.
+ * Saves a variation's own model and its material variant.
  *
  * WooCommerce runs this only after it has checked its nonce and the user's right to edit products.
  *
@@ -717,6 +804,13 @@ add_action( 'woocommerce_product_after_variable_attributes', 'softicon_model_vie
 function softicon_model_viewer_wc_save_variation( $variation_id, $i ) {
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by WooCommerce before this hook runs.
 	$value = isset( $_POST['softicon_model_viewer_variant'][ $i ] ) ? sanitize_text_field( wp_unslash( $_POST['softicon_model_viewer_variant'][ $i ] ) ) : '';
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by WooCommerce before this hook runs.
+	$model = isset( $_POST['softicon_model_viewer_variation_model'][ $i ] ) ? absint( wp_unslash( $_POST['softicon_model_viewer_variation_model'][ $i ] ) ) : 0;
+	if ( $model && in_array( get_post_mime_type( $model ), SOFTICON_MODEL_VIEWER_WC_TYPES, true ) ) {
+		update_post_meta( $variation_id, '_softicon_model_viewer_model', $model );
+	} else {
+		delete_post_meta( $variation_id, '_softicon_model_viewer_model' );
+	}
 	if ( '' === $value ) {
 		delete_post_meta( $variation_id, '_softicon_model_viewer_variant' );
 	} else {
@@ -726,7 +820,7 @@ function softicon_model_viewer_wc_save_variation( $variation_id, $i ) {
 add_action( 'woocommerce_save_product_variation', 'softicon_model_viewer_wc_save_variation', 10, 2 );
 
 /**
- * Gives the product page script a variation's material variant.
+ * Gives the product page script a variation's own model and its material variant.
  *
  * @param array                $data      Variation data for the add to cart form.
  * @param WC_Product           $product   Variable product.
@@ -737,6 +831,10 @@ function softicon_model_viewer_wc_variation_data( $data, $product, $variation ) 
 	$variant = $variation->get_meta( '_softicon_model_viewer_variant' );
 	if ( $variant ) {
 		$data['softicon_model_viewer_variant'] = (string) $variant;
+	}
+	$model = softicon_model_viewer_wc_variation_model_url( $variation->get_id() );
+	if ( $model ) {
+		$data['softicon_model_viewer_model'] = esc_url_raw( $model );
 	}
 	return $data;
 }

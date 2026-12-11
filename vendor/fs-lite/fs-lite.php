@@ -4,8 +4,7 @@ if ( !defined('ABSPATH') ) { exit;}
 
 // A small Freemius opt-in for the free plugin, in place of the full SDK.
 // It talks only to Freemius (wp.freemius.com and api.freemius.com). Anything about the site or the admin is sent
-// only after "Allow & Continue"; the one call before that, pricing(), reads the public plans with the plugin's
-// public key and sends nothing about the site.
+// only after "Allow & Continue".
 // Everything it needs from the plugin comes in the config: the admin page and the icon.
 // It prints no HTML: includes/dashboard.php draws the card and the notice from card() and notice(),
 // and assets/fs-lite.js (React, wp.element) draws the Plugins page form.
@@ -66,15 +65,6 @@ class fs_lite {
 
     private static function asset( $name ) {
         return array( plugins_url( 'assets/' . $name, __FILE__ ), (string) filemtime( __DIR__ . '/assets/' . $name ) );
-    }
-
-    // the free plugin has no paid code
-    public function is_premium() {
-        return false;
-    }
-
-    public function can_use_premium_code() {
-        return false;
     }
 
     /* ----- stored state ----- */
@@ -142,12 +132,6 @@ class fs_lite {
 
     public function public_key() {
         return $this->public_key;
-    }
-
-    // the plans, features and prices set in Freemius; a read with the plugin's public key, nothing about the site is sent
-    public function pricing() {
-        $result = $this->api( 'pricing.json', 'GET' );
-        return is_object( $result ) && isset( $result->plans ) && is_array( $result->plans ) ? $result : null;
     }
 
     public function is_connected() {

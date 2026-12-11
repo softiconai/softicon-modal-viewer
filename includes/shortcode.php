@@ -43,8 +43,8 @@ function softicon_model_viewer_post_type() {
 			'capability_type' => 'page',
 			'map_meta_cap'    => true,
 			'supports'        => array( 'title', 'editor' ),
+			// a new model starts with the block; the shortcode shows only that block (see below)
 			'template'        => array( array( 'softicon/model-viewer' ) ),
-			'template_lock'   => 'all',
 		)
 	);
 }
@@ -74,8 +74,8 @@ function softicon_model_viewer_shortcode( $atts ) {
 	$id    = absint( $atts['id'] );
 	$model = $id ? get_post( $id ) : null;
 
-	// only a published model, never another post or a draft
-	if ( ! $model || SOFTICON_MODEL_VIEWER_TYPE !== $model->post_type || 'publish' !== $model->post_status ) {
+	// only a published model, never another post, a draft or one behind a password
+	if ( ! $model || SOFTICON_MODEL_VIEWER_TYPE !== $model->post_type || 'publish' !== $model->post_status || post_password_required( $model ) ) {
 		return '';
 	}
 

@@ -9,3 +9,8 @@
 *.zip
 /package-lock.json
 /elevenlabs.txt
+/COMPETITORS.md
+/PROJECT-NOTES.md
+/marketing
+*.map
+**/.DS_Store

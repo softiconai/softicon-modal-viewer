@@ -1,15 +1,18 @@
 import { __ } from '@wordpress/i18n';
 import { newHotspot, pointAt } from '../utils/hotspot-points';
+import { mountModelTools } from '../utils/model-tools/ModelTools';
 import './admin.scss';
 
 // the "3D model" tab on the product screen: pick the model and the poster from the media library
-document.querySelectorAll('.softicon-model-viewer-wc-media').forEach(field => {
+document.querySelectorAll('.softicon-model-viewer-wc-media:not(.softicon-model-viewer-wc-media--variation)').forEach(field => {
 	const input = field.querySelector('input[type="hidden"]');
 	const preview = field.querySelector('.softicon-model-viewer-wc-media__preview');
 	const choose = field.querySelector('.softicon-model-viewer-wc-media__choose');
 	const remove = field.querySelector('.softicon-model-viewer-wc-media__remove');
 	const isImage = 'image' === field.dataset.type;
 	let frame;
+	// "Make it smaller" and "Convert a file" under the product's model; a new file fills this field
+	const tools = isImage ? null : mountModelTools(document.querySelector('.softicon-model-viewer-wc-tools__buttons'), media => show(media));
 
 	const show = media => {
 		input.value = media ? media.id : '';
@@ -27,6 +30,7 @@ document.querySelectorAll('.softicon-model-viewer-wc-media').forEach(field => {
 		// the hotspot editor shows the chosen model
 		if (!isImage) {
 			document.dispatchEvent(new CustomEvent('softicon-model-viewer:model', { detail: media ? media.url : '' }));
+			tools?.(media);
 		}
 	};
 
@@ -48,6 +52,46 @@ document.querySelectorAll('.softicon-model-viewer-wc-media').forEach(field => {
 		e.preventDefault();
 		show(null);
 	});
+});
+
+// "Place it on" only with "View in your room"
+const ar = document.getElementById('softicon_model_viewer_ar');
+ar?.addEventListener('change', () => document.querySelector('.softicon_model_viewer_ar_placement_field')?.classList.toggle('hidden', !ar.checked));
+
+// a variation's own model, in the Variations tab (WooCommerce loads those rows later, so the clicks are caught on the document)
+let variationFrame;
+document.addEventListener('click', e => {
+	const button = e.target.closest?.('.softicon-model-viewer-wc-media--variation button');
+	if (!button) {
+		return;
+	}
+	e.preventDefault();
+	const field = button.closest('.softicon-model-viewer-wc-media');
+	const input = field.querySelector('input[type="hidden"]');
+	const choose = field.querySelector('.softicon-model-viewer-wc-media__choose');
+	const show = media => {
+		input.value = media ? media.id : '';
+		field.querySelector('.softicon-model-viewer-wc-media__preview').textContent = media ? media.filename || media.url : '';
+		choose.textContent = media ? choose.dataset.replace : choose.dataset.choose;
+		field.querySelector('.softicon-model-viewer-wc-media__remove').hidden = !media;
+		// WooCommerce saves only the variations marked as changed
+		window.jQuery?.(input).trigger('change');
+	};
+	if (button.classList.contains('softicon-model-viewer-wc-media__remove')) {
+		show(null);
+		return;
+	}
+	if (!variationFrame) {
+		variationFrame = window.wp.media({
+			title: __('Choose a 3D model', 'softicon-model-viewer'),
+			library: { type: ['model/gltf-binary', 'model/gltf+json'] },
+			button: { text: __('Use this file', 'softicon-model-viewer') },
+			multiple: false
+		});
+	}
+	// one frame for every variation: it fills the field that opened it
+	variationFrame.off('select').on('select', () => show(variationFrame.state().get('selection').first().toJSON()));
+	variationFrame.open();
 });
 
 // "Use the product's dimensions from the Shipping tab" only with "Show dimensions"

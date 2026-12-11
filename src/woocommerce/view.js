@@ -162,7 +162,8 @@ const applyVariant = (form, variation) => {
 			variants = [];
 		}
 		const viewer = viewers.get(box);
-		const name = variation ? variantFor(variants, variation, form) : null;
+		// a variation with its own model does not use the product model's variants
+		const name = variation && !variation.softicon_model_viewer_model ? variantFor(variants, variation, form) : null;
 		if (!viewer) {
 			return;
 		}
@@ -174,8 +175,35 @@ const applyVariant = (form, variation) => {
 	});
 };
 
-if (window.jQuery && document.querySelector('[data-softicon-model-viewer-wc][data-variants]')) {
+// variations with a model of their own: the chosen one shows in the same place, the product's model comes back
+// on reset. Hotspots are placed on the product's model, so they hide while another model shows.
+const applyModel = (form, variation) => {
+	const scope = form.closest('.product')?.querySelector('[data-softicon-model-viewer-wc][data-variation-models]') ? form.closest('.product') : document;
+	scope.querySelectorAll('[data-softicon-model-viewer-wc][data-variation-models]').forEach(box => {
+		const viewer = viewers.get(box);
+		if (!viewer) {
+			return;
+		}
+		if (!viewer.dataset.productSrc) {
+			viewer.dataset.productSrc = viewer.dataset.src;
+		}
+		const url = variation?.softicon_model_viewer_model || viewer.dataset.productSrc;
+		viewer.dataset.src = url;
+		// not loaded yet: it loads the right one when it opens
+		if (viewer.getAttribute('src') && viewer.getAttribute('src') !== url) {
+			viewer.setAttribute('src', url);
+		}
+		viewer.classList.toggle('is-variation-model', url !== viewer.dataset.productSrc);
+	});
+};
+
+const onVariation = (form, variation) => {
+	applyVariant(form, variation);
+	applyModel(form, variation);
+};
+
+if (window.jQuery && document.querySelector('[data-softicon-model-viewer-wc][data-variants], [data-softicon-model-viewer-wc][data-variation-models]')) {
 	window.jQuery(document)
-		.on('found_variation', 'form.variations_form', (event, variation) => applyVariant(event.currentTarget, variation))
-		.on('reset_data', 'form.variations_form', event => applyVariant(event.currentTarget, null));
+		.on('found_variation', 'form.variations_form', (event, variation) => onVariation(event.currentTarget, variation))
+		.on('reset_data', 'form.variations_form', event => onVariation(event.currentTarget, null));
 }

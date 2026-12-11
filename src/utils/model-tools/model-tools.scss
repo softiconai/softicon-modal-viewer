@@ -1,0 +1,45 @@
+// "Convert a file" and "Make it smaller" (ModelTools.js): in the block's placeholder and Model panel, and in the WooCommerce "3D model" tab
+.softicon-model-viewer-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.softicon-model-viewer-tools__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.softicon-model-viewer-tools__size {
+	color: #757575;
+	font-size: 12px;
+}
+
+.softicon-model-viewer-tools__status,
+.softicon-model-viewer-tools__result {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.softicon-model-viewer-tools__status {
+	display: flex;
+	align-items: center;
+	color: #757575;
+
+	.components-spinner {
+		margin: 0 8px 0 0;
+	}
+}
+
+.softicon-model-viewer-tools__result {
+	color: #1e1e1e;
+
+	&.is-error {
+		color: #cc1818;
+	}
+}

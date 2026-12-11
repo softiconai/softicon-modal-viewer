@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Softicon 3D Model Viewer – Interactive 3D & AR Product Viewer
  * Description:       A block that shows an interactive 3D model (GLB or glTF). Visitors can rotate and zoom it, and place it in their own room with augmented reality on phones.
- * Version:           1.7.0
+ * Version:           1.8.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            softiconai
@@ -179,9 +179,40 @@ function softicon_model_viewer_file_starts_like( $file, $ext ) {
 		case 'gltf':
 			// glTF is a JSON object (an optional BOM and spaces before it)
 			$head = ltrim( preg_replace( '/^\xEF\xBB\xBF/', '', $head ), " \t\r\n" );
-			return '' !== $head && '{' === $head[0];
+			return '' !== $head && '{' === $head[0] && softicon_model_viewer_gltf_uris_ok( $file );
 	}
 	return false;
+}
+
+/**
+ * Whether every buffer and image of an uploaded glTF is embedded or a file next to it.
+ *
+ * A glTF pointing at a page of the site (such as /wp-admin/) or at another site is refused, so viewing or
+ * optimizing it never makes a visitor's or an editor's browser fetch that page.
+ *
+ * @param string $file Full path to the uploaded file.
+ * @return bool
+ */
+function softicon_model_viewer_gltf_uris_ok( $file ) {
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the local temporary upload, not a URL.
+	$json = json_decode( (string) file_get_contents( $file ), true );
+	if ( ! is_array( $json ) ) {
+		return false;
+	}
+	foreach ( array( 'buffers', 'images' ) as $list ) {
+		foreach ( isset( $json[ $list ] ) && is_array( $json[ $list ] ) ? $json[ $list ] : array() as $item ) {
+			$uri = is_array( $item ) && isset( $item['uri'] ) ? (string) $item['uri'] : '';
+			if ( '' === $uri || 0 === stripos( $uri, 'data:' ) ) {
+				continue;
+			}
+			$path = rawurldecode( $uri );
+			// a plain file name or sub folder: no scheme, no leading slash, no "..", no backslash
+			if ( preg_match( '#^[a-z][a-z0-9+.-]*:#i', $path ) || '/' === $path[0] || false !== strpos( $path, '..' ) || false !== strpos( $path, '\\' ) ) {
+				return false;
+			}
+		}
+	}
+	return true;
 }
 
 /**

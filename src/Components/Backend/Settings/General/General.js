@@ -3,9 +3,10 @@ import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { Button, ExternalLink, RangeControl, SelectControl, TextareaControl, TextControl } from '@wordpress/components';
 import { FieldHead, HelpCards, Panel, Reset, ToggleRow } from '../../../../vendor/softicon-tools/components/Panels';
 import { dimensionUnits, helpCards, WEBSITE_URL, WHATS_NEW_URL } from '../../../../utils/options';
+import ModelTools from '../../../../utils/model-tools/ModelTools';
 
 const General = ({ attributes, setAttributes, placing, setPlacing, animations, variants }) => {
-	const { url, alt, posterUrl, posterId, cameraControls, autoRotate, interactionPrompt, ar, arLabel, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, arQr, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons, dimensions, dimensionUnit, dimensionButton } = attributes;
+	const { url, alt, posterUrl, posterId, cameraControls, autoRotate, interactionPrompt, ar, arLabel, arPlacement, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, arQr, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons, dimensions, dimensionUnit, dimensionButton } = attributes;
 	const set = key => val => setAttributes({ [key]: val });
 	// one hotspot changed or removed, the others kept in their order
 	const editHotspot = (id, changes) => setAttributes({ hotspots: hotspots.map(h => (h.id === id ? { ...h, ...changes } : h)) });
@@ -19,6 +20,14 @@ const General = ({ attributes, setAttributes, placing, setPlacing, animations, v
 		</Panel>
 
 		<Panel id='model' title={__('Model', 'softicon-model-viewer')}>
+			<MediaUploadCheck>
+				<div className='softicon-model-viewer__stack'>
+					<FieldHead label={__('Model file', 'softicon-model-viewer')} tip={__('Make it smaller: a lighter copy (compressed shapes, textures up to 2048 px) that opens faster, also in AR; the original stays in the media library. Convert: use an STL, OBJ or FBX file you already have; for an OBJ, choose its .mtl file and texture images with it.', 'softicon-model-viewer')} />
+					{/* the same as picking a model in Edit.js */}
+					<ModelTools url={url} id={attributes.id} onSelect={media => setAttributes({ url: media.url, id: media.id, alt: alt || media.alt || '' })} />
+				</div>
+			</MediaUploadCheck>
+
 			<div>
 				<FieldHead label={__('Alternative text', 'softicon-model-viewer')} tip={__('Describe the model for people who cannot see it.', 'softicon-model-viewer')} />
 				<TextareaControl label={__('Alternative text', 'softicon-model-viewer')} hideLabelFromVision value={alt} onChange={set('alt')} __nextHasNoMarginBottom />
@@ -69,6 +78,14 @@ const General = ({ attributes, setAttributes, placing, setPlacing, animations, v
 			{ar && <div>
 				<FieldHead label={__('AR button text', 'softicon-model-viewer')} />
 				<TextControl label={__('AR button text', 'softicon-model-viewer')} hideLabelFromVision placeholder={__('View in your room', 'softicon-model-viewer')} value={arLabel} onChange={set('arLabel')} __next40pxDefaultSize __nextHasNoMarginBottom />
+			</div>}
+
+			{ar && <div>
+				<FieldHead label={__('Place it on', 'softicon-model-viewer')} tip={__('Wall: for paintings, mirrors, TVs, clocks and wall lights. Visitors hang it on their own wall, at its real size.', 'softicon-model-viewer')} />
+				<SelectControl label={__('Place it on', 'softicon-model-viewer')} hideLabelFromVision value={'wall' === arPlacement ? 'wall' : 'floor'} onChange={set('arPlacement')} options={[
+					{ label: __('The floor or a table', 'softicon-model-viewer'), value: 'floor' },
+					{ label: __('A wall', 'softicon-model-viewer'), value: 'wall' }
+				]} __next40pxDefaultSize __nextHasNoMarginBottom />
 			</div>}
 
 			{ar && <ToggleRow label={__('QR code on computers', 'softicon-model-viewer')} tip={__('On a computer the AR button opens a QR code. Visitors scan it, the page opens on their phone, and one tap places the model in their room.', 'softicon-model-viewer')} checked={arQr} onChange={set('arQr')} />}

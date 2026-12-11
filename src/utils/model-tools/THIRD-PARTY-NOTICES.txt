@@ -1,0 +1,70 @@
+"Convert a file" and "Make it smaller" (editor only)
+---------------------------------------------------
+The code in this folder is the plugin's own (GPL-2.0-or-later). `npm run build`
+bundles it with the npm packages below into files that load only when an editor
+clicks one of the buttons, from the plugin folder; nothing loads from a CDN:
+
+build/model-convert.js   three.js loaders and exporter (convert.js)
+build/model-optimize.js  glTF Transform and the Draco encoder (optimize.js)
+build/draco/draco_encoder.[hash].wasm, build/draco/draco_decoder.[hash].wasm
+                         unmodified draco_encoder.wasm and draco_decoder.wasm
+                         from the npm package draco3d 1.5.9
+
+The versions are pinned in package.json. The readable source of each package
+is at the links below and in node_modules/ after `npm install`.
+
+Bundled projects and licenses
+-----------------------------
+three.js 0.187.0 (r187): STLLoader, OBJLoader, MTLLoader, FBXLoader, GLTFExporter
+  Copyright 2010-2026 three.js authors
+  License: MIT (text below)
+  https://github.com/mrdoob/three.js/tree/r187
+
+fflate 0.8.3, inside three.js (examples/jsm/libs/fflate.module.js), used by FBXLoader
+  Copyright Arjun Barrett
+  License: MIT
+  https://github.com/101arrowz/fflate
+
+glTF Transform 4.5.1 (@gltf-transform/core, @gltf-transform/extensions, @gltf-transform/functions)
+  Copyright 2024 Don McCurdy
+  License: MIT (text below)
+  https://github.com/donmccurdy/glTF-Transform/tree/v4.5.1
+
+property-graph 4.1.0, ktx-parse 1.1.0 (used by glTF Transform)
+  Copyright 2020-2021 Don McCurdy
+  License: MIT
+  https://github.com/donmccurdy/property-graph
+  https://github.com/donmccurdy/KTX-Parse
+
+ndarray 1.1.1, ndarray-ops 1.2.2, ndarray-pixels 5.2.0, cwise-compiler 1.1.3,
+iota-array 1.0.0, uniq 1.0.1, is-buffer 1.1.6 (used by glTF Transform)
+  Copyright Mikola Lysenko, Don McCurdy, Feross Aboukhadijeh
+  License: MIT
+  https://github.com/scijs/ndarray
+  https://github.com/donmccurdy/ndarray-pixels
+
+Draco 3D Data Compression, npm package draco3d 1.5.9
+(draco_encoder_nodejs.js, draco_decoder_nodejs.js and their .wasm files)
+  Copyright Google LLC
+  License: Apache License 2.0 (full text in ../../../vendor/model-viewer/LICENSE)
+  https://github.com/google/draco (javascript/npm/draco3d)
+
+The MIT License
+---------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

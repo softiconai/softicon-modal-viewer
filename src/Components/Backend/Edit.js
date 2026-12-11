@@ -1,8 +1,10 @@
 import { __ } from '@wordpress/i18n';
-import { BlockControls, MediaPlaceholder, MediaReplaceFlow, RichText, useBlockProps } from '@wordpress/block-editor';
+import { BlockControls, MediaPlaceholder, MediaReplaceFlow, MediaUploadCheck, RichText, useBlockProps } from '@wordpress/block-editor';
 import { ExternalLink } from '@wordpress/components';
 import { useMergeRefs, useRefEffect } from '@wordpress/compose';
+import { useDispatch } from '@wordpress/data';
 import { useEffect, useState } from '@wordpress/element';
+import { store as noticesStore } from '@wordpress/notices';
 // copied from the shared softicon-tools folder by `npm run tools` (prebuild), edit it there
 import useIframeAssets from '../../vendor/softicon-tools/hooks/useIframeAssets';
 import Settings from './Settings/Settings';
@@ -10,6 +12,7 @@ import { blockIcon } from '../../utils/icons';
 import { ACCEPT, ALLOWED_TYPES, TUTORIAL_URL } from '../../utils/options';
 import { Hotspots, newHotspot, pointAt } from '../../utils/hotspots';
 import { addDimensions } from '../../utils/dimensions';
+import ModelTools from '../../utils/model-tools/ModelTools';
 
 // The viewer library sits next to the build folder; the editor canvas is an iframe, so it may need loading there too.
 const LIBRARY_URL = document.currentScript ? new URL('../vendor/model-viewer/model-viewer.min.js', document.currentScript.src).href : '';
@@ -70,7 +73,7 @@ const useAnimations = viewer => {
 };
 
 const Edit = ({ attributes, setAttributes, isSelected }) => {
-	const { url, id, alt, posterUrl, caption, height, cameraControls, autoRotate, interactionPrompt, exposure, shadowIntensity, environment, environmentImageUrl, skybox, skyboxHeight, cameraOrbit, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons, dimensions, dimensionUnit, dimensionButton } = attributes;
+	const { url, id, alt, posterUrl, caption, height, ar, arPlacement, cameraControls, autoRotate, interactionPrompt, exposure, shadowIntensity, environment, environmentImageUrl, skybox, skyboxHeight, cameraOrbit, hotspots, hotspotLabels, animationAutoplay, animationName, animationLoop, animationButton, zoom, pan, rotationSpeed, autoRotateDelay, fullscreen, variantName, variantButtons, dimensions, dimensionUnit, dimensionButton } = attributes;
 	// "Add hotspot" was clicked: the next click on the model places it
 	const [placing, setPlacing] = useState(false);
 	const [viewer, setViewer] = useState(null);
@@ -117,6 +120,8 @@ const Edit = ({ attributes, setAttributes, isSelected }) => {
 		setAttributes({ url: media.url, id: media.id, alt: alt || media.alt || '' });
 	};
 	const onSelectURL = val => setAttributes({ url: val, id: undefined });
+	// a converted model replaces the placeholder, so what the converter did (a new unit, textures left out) shows above the editor
+	const { createSuccessNotice } = useDispatch(noticesStore);
 
 	// the settings show before a model is chosen too, so the sidebar opens on the block's own tabs
 	if (!url) {
@@ -129,6 +134,10 @@ const Edit = ({ attributes, setAttributes, isSelected }) => {
 						title: __('3D Model Viewer', 'softicon-model-viewer'),
 						instructions: __('Upload a GLB or glTF file, pick one from the media library, or add one from a URL.', 'softicon-model-viewer')
 					}}>
+					{/* next to Upload and Media Library: an STL, OBJ or FBX becomes a GLB in the media library */}
+					<MediaUploadCheck>
+						<ModelTools optimize={false} onSelect={onSelectModel} onDone={text => createSuccessNotice(text, { id: 'softicon-model-viewer-tools' })} />
+					</MediaUploadCheck>
 					<p className='softicon-model-viewer__help'>
 						<ExternalLink href={TUTORIAL_URL}>{__('Watch the video tutorial', 'softicon-model-viewer')}</ExternalLink>
 					</p>
@@ -150,6 +159,8 @@ const Edit = ({ attributes, setAttributes, isSelected }) => {
 				animation-name={animationName || undefined}
 				exposure={String(exposure)}
 				shadow-intensity={String(shadowIntensity)}
+				// a wall model's shadow falls on the wall behind it, as on the page
+				ar-placement={ar && 'wall' === arPlacement ? 'wall' : undefined}
 				environment-image={environmentImageUrl || environment}
 				// the same as render.php: the background and its ground only with an environment image
 				skybox-image={environmentImageUrl && skybox ? environmentImageUrl : undefined}

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Softicon 3D Model Viewer – Interactive 3D & AR Product Viewer 1.7.0\n"
+"Project-Id-Version: Softicon 3D Model Viewer – Interactive 3D & AR Product Viewer 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-model-viewer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T14:36:58+00:00\n"
+"POT-Creation-Date: 2026-12-11T14:23:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-model-viewer\n"
@@ -35,33 +35,33 @@ msgid "https://profiles.wordpress.org/softiconai/"
 msgstr ""
 
 #: build/render.php:19
-#: includes/woocommerce.php:297
-#: includes/woocommerce.php:513
-#: build/index.js:1
+#: includes/woocommerce.php:394
+#: includes/woocommerce.php:664
+#: build/index.js:8
 msgid "View in your room"
 msgstr ""
 
-#: build/render.php:79
-#: build/index.js:3
+#: build/render.php:96
+#: build/index.js:10
 msgid "Colors and materials"
 msgstr ""
 
-#: build/render.php:116
-#: build/index.js:3
+#: build/render.php:137
+#: build/index.js:10
 msgid "Play animation"
 msgstr ""
 
-#: build/render.php:116
-#: build/index.js:3
+#: build/render.php:137
+#: build/index.js:10
 msgid "Pause animation"
 msgstr ""
 
-#: build/render.php:123
-#: build/index.js:3
+#: build/render.php:144
+#: build/index.js:10
 msgid "Full screen"
 msgstr ""
 
-#: build/render.php:123
+#: build/render.php:144
 msgid "Exit full screen"
 msgstr ""
 
@@ -74,7 +74,7 @@ msgid "Point your phone’s camera at this code. This page opens on your phone, 
 msgstr ""
 
 #: includes/ar-qr.php:31
-#: includes/woocommerce.php:506
+#: includes/woocommerce.php:657
 msgid "Close"
 msgstr ""
 
@@ -168,8 +168,8 @@ msgid "Welcome"
 msgstr ""
 
 #: includes/dashboard.php:327
-#: includes/woocommerce.php:336
-#: build/index.js:1
+#: includes/woocommerce.php:469
+#: build/index.js:8
 msgid "Help"
 msgstr ""
 
@@ -446,13 +446,6 @@ msgid "New in 1.6"
 msgstr ""
 
 #: includes/dashboard.php:627
-#: includes/woocommerce.php:304
-#: includes/woocommerce.php:322
-#: build/index.js:1
-msgid "New"
-msgstr ""
-
-#: includes/dashboard.php:627
 msgid "Animations, the product gallery, colors in 3D"
 msgstr ""
 
@@ -491,8 +484,8 @@ msgid "Products"
 msgstr ""
 
 #: includes/dashboard.php:677
-#: includes/woocommerce.php:304
-#: build/index.js:1
+#: includes/woocommerce.php:437
+#: build/index.js:8
 msgid "Hotspots"
 msgstr ""
 
@@ -513,7 +506,7 @@ msgid "Which files can I use?"
 msgstr ""
 
 #: includes/dashboard.php:706
-msgid "GLB (one file, recommended) and glTF. Keep them small for fast pages, ideally under 5 MB. For iPhone and iPad, the viewer turns the GLB into the format AR needs by itself."
+msgid "GLB (one file, recommended) and glTF. Have an STL, OBJ or FBX file? Click \"Convert a file\" in the block or the product's 3D model tab and it becomes a GLB. Keep models small for fast pages, ideally under 5 MB: \"Make it smaller\" compresses a heavy one. For iPhone and iPad, the viewer turns the GLB into the format AR needs by itself."
 msgstr ""
 
 #: includes/dashboard.php:707
@@ -529,7 +522,7 @@ msgid "Why is there no \"View in your room\" button on my computer?"
 msgstr ""
 
 #: includes/dashboard.php:708
-msgid "Augmented reality needs a phone or tablet with a camera and AR support. On other devices the button stays hidden, and visitors can still turn and zoom the model."
+msgid "Augmented reality needs a phone or tablet with a camera and AR support. On a computer the button opens a QR code instead: visitors scan it and place the model with their phone. If you turned \"QR code on computers\" off, the button stays hidden there, and visitors can still turn and zoom the model."
 msgstr ""
 
 #: includes/dashboard.php:709
@@ -609,12 +602,12 @@ msgid "Visit our website"
 msgstr ""
 
 #: includes/dashboard.php:747
-#: build/index.js:1
+#: build/index.js:8
 msgid "Website:"
 msgstr ""
 
 #: includes/dashboard.php:748
-#: build/index.js:1
+#: build/index.js:8
 msgid "Email:"
 msgstr ""
 
@@ -629,6 +622,28 @@ msgstr ""
 #: includes/dashboard.php:752
 #: build/index.js:1
 msgid "Rate Model Viewer"
+msgstr ""
+
+#: includes/dimensions.php:27
+#: build/index.js:8
+#: build/index.js:10
+msgid "Dimensions"
+msgstr ""
+
+#: includes/dimensions.php:28
+#: build/index.js:10
+msgid "Width"
+msgstr ""
+
+#: includes/dimensions.php:29
+#: build/index.js:8
+#: build/index.js:10
+msgid "Height"
+msgstr ""
+
+#: includes/dimensions.php:30
+#: build/index.js:10
+msgid "Depth"
 msgstr ""
 
 #: includes/shortcode.php:29
@@ -659,370 +674,424 @@ msgstr ""
 msgid "Click to copy"
 msgstr ""
 
-#: includes/woocommerce.php:146
-#: includes/woocommerce.php:165
+#: includes/woocommerce.php:232
+#: includes/woocommerce.php:251
 msgid "3D models"
 msgstr ""
 
-#: includes/woocommerce.php:167
+#: includes/woocommerce.php:253
 msgid "How products with a 3D model show it. Add a model to a product in its 3D model tab."
 msgstr ""
 
-#: includes/woocommerce.php:167
+#: includes/woocommerce.php:253
 msgid "Watch the 2-minute tutorial"
 msgstr ""
 
-#: includes/woocommerce.php:171
+#: includes/woocommerce.php:257
 msgid "Product page"
 msgstr ""
 
-#: includes/woocommerce.php:176
+#: includes/woocommerce.php:262
 msgid "A \"View in 3D\" button under the product images, which opens the model in a popup"
 msgstr ""
 
-#: includes/woocommerce.php:177
+#: includes/woocommerce.php:263
 msgid "In the product gallery, with a 3D thumbnail next to the photos"
 msgstr ""
 
-#: includes/woocommerce.php:181
+#: includes/woocommerce.php:267
 msgid "Gallery"
 msgstr ""
 
-#: includes/woocommerce.php:182
+#: includes/woocommerce.php:268
 msgid "Show the 3D model first, before the photos"
 msgstr ""
 
-#: includes/woocommerce.php:188
+#: includes/woocommerce.php:274
 msgid "Shop pages"
 msgstr ""
 
-#: includes/woocommerce.php:189
+#: includes/woocommerce.php:275
 msgid "Show a 3D button on products in the shop, categories and other product lists"
 msgstr ""
 
-#: includes/woocommerce.php:190
+#: includes/woocommerce.php:276
 msgid "It opens the model in a popup, without leaving the page. The model loads only when it is clicked."
 msgstr ""
 
-#: includes/woocommerce.php:231
+#: includes/woocommerce.php:317
 msgid "3D model"
 msgstr ""
 
-#: includes/woocommerce.php:252
+#: includes/woocommerce.php:339
 msgid "Choose image"
 msgstr ""
 
-#: includes/woocommerce.php:252
+#: includes/woocommerce.php:339
 msgid "Choose model"
 msgstr ""
 
-#: includes/woocommerce.php:253
+#: includes/woocommerce.php:340
+#: build/index.js:8
 msgid "Replace image"
 msgstr ""
 
-#: includes/woocommerce.php:253
-#: build/index.js:3
+#: includes/woocommerce.php:340
+#: build/index.js:10
 msgid "Replace model"
 msgstr ""
 
-#: includes/woocommerce.php:267
-#: build/index.js:1
-#: build/woocommerce/admin.js:1
+#: includes/woocommerce.php:354
+#: build/index.js:8
+#: build/woocommerce/admin.js:8
 msgid "Remove"
 msgstr ""
 
-#: includes/woocommerce.php:291
-#: build/index.js:1
+#: includes/woocommerce.php:381
+#: build/index.js:8
 msgid "Model"
 msgstr ""
 
-#: includes/woocommerce.php:291
+#: includes/woocommerce.php:381
 msgid "A GLB or glTF file. It then shows on the product page."
 msgstr ""
 
-#: includes/woocommerce.php:292
-#: build/index.js:1
+#: includes/woocommerce.php:387
+msgid "Make it smaller: a lighter copy that opens faster, also in AR; the original stays in the media library. Convert: use an STL, OBJ or FBX file you already have; for an OBJ, choose its .mtl file and texture images with it."
+msgstr ""
+
+#: includes/woocommerce.php:389
+#: build/index.js:8
 msgid "Poster image"
 msgstr ""
 
-#: includes/woocommerce.php:292
+#: includes/woocommerce.php:389
 msgid "Optional. Shown while the model loads."
 msgstr ""
 
-#: includes/woocommerce.php:298
+#: includes/woocommerce.php:395
 msgid "Show the augmented reality button on phones and tablets that support it."
 msgstr ""
 
-#: includes/woocommerce.php:306
+#: includes/woocommerce.php:404
+#: build/index.js:8
+msgid "Place it on"
+msgstr ""
+
+#: includes/woocommerce.php:405
+msgid "Wall: for paintings, mirrors, TVs, clocks and wall lights. Shoppers hang it on their own wall, at its real size."
+msgstr ""
+
+#: includes/woocommerce.php:409
+#: build/index.js:8
+msgid "The floor or a table"
+msgstr ""
+
+#: includes/woocommerce.php:410
+#: build/index.js:8
+msgid "A wall"
+msgstr ""
+
+#: includes/woocommerce.php:419
+msgid "Show dimensions"
+msgstr ""
+
+#: includes/woocommerce.php:420
+msgid "Lines along the model with its width, height and depth. The sizes are read from the model, so it must be made at its real size, the same size AR places in a room."
+msgstr ""
+
+#: includes/woocommerce.php:429
+msgid "Use the product's dimensions from the Shipping tab"
+msgstr ""
+
+#: includes/woocommerce.php:430
+msgid "The labels show the length, width and height from the Shipping tab instead, when all three are filled in; the longer side goes on the longer edge of the model. Often those are the size of the box it ships in, not of the product. A variable product uses its own sizes, not a variation's."
+msgstr ""
+
+#: includes/woocommerce.php:437
+#: includes/woocommerce.php:455
+#: build/index.js:8
+msgid "New"
+msgstr ""
+
+#: includes/woocommerce.php:439
 msgid "Choose a model first, then name the parts of your product on it."
 msgstr ""
 
-#: includes/woocommerce.php:308
+#: includes/woocommerce.php:441
 msgid "Click \"Add hotspot\", then click on the model where it goes. Shoppers see a numbered point that turns with the model; its text opens on click."
 msgstr ""
 
-#: includes/woocommerce.php:312
-#: build/index.js:3
+#: includes/woocommerce.php:445
+#: build/index.js:10
 msgid "Click on the model where the hotspot goes."
 msgstr ""
 
-#: includes/woocommerce.php:312
-#: vendor/fs-lite/fs-lite.php:531
-#: build/index.js:1
-#: build/index.js:3
+#: includes/woocommerce.php:445
+#: vendor/fs-lite/fs-lite.php:515
+#: build/index.js:8
+#: build/index.js:10
 msgid "Cancel"
 msgstr ""
 
-#: includes/woocommerce.php:314
-#: build/index.js:1
+#: includes/woocommerce.php:447
+#: build/index.js:8
 msgid "Add hotspot"
 msgstr ""
 
-#: includes/woocommerce.php:316
-#: build/index.js:1
+#: includes/woocommerce.php:449
+#: build/index.js:8
 msgid "Always show labels"
 msgstr ""
 
-#: includes/woocommerce.php:322
+#: includes/woocommerce.php:455
 msgid "Material variants"
 msgstr ""
 
-#: includes/woocommerce.php:325
+#: includes/woocommerce.php:458
 msgid "On a variable product the model follows the options shoppers choose: a variant named like an option (for example \"Oak\") shows for it. To pick one yourself, open a variation under Variations."
 msgstr ""
 
-#: includes/woocommerce.php:329
+#: includes/woocommerce.php:462
 msgid "Where it shows"
 msgstr ""
 
-#: includes/woocommerce.php:331
+#: includes/woocommerce.php:464
 msgid "In the product gallery."
 msgstr ""
 
-#: includes/woocommerce.php:331
+#: includes/woocommerce.php:464
 msgid "A \"View in 3D\" button under the product images."
 msgstr ""
 
-#: includes/woocommerce.php:332
+#: includes/woocommerce.php:465
 msgid "Change for all products"
 msgstr ""
 
-#: includes/woocommerce.php:337
+#: includes/woocommerce.php:470
 msgid "Watch the WooCommerce tutorial (2 minutes)"
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/woocommerce.php:469
+#: includes/woocommerce.php:616
 #, php-format
 msgid "3D view of %s"
 msgstr ""
 
-#: includes/woocommerce.php:471
+#: includes/woocommerce.php:618
 msgid "3D"
 msgstr ""
 
-#: includes/woocommerce.php:473
-#: includes/woocommerce.php:526
+#: includes/woocommerce.php:620
+#: includes/woocommerce.php:677
 msgid "View in 3D"
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/woocommerce.php:495
+#: includes/woocommerce.php:646
 #, php-format
 msgid "View %s in 3D"
 msgstr ""
 
-#: includes/woocommerce.php:526
+#: includes/woocommerce.php:677
 msgid "Photos"
 msgstr ""
 
-#: includes/woocommerce.php:619
+#: includes/woocommerce.php:766
+msgid "3D model of this variation"
+msgstr ""
+
+#: includes/woocommerce.php:769
+msgid "Optional. A different model for this choice, such as a bigger sofa. Shoppers see it in the same place when they pick it; otherwise the product's model shows."
+msgstr ""
+
+#: includes/woocommerce.php:780
 msgid "Automatic (a variant named like the option)"
 msgstr ""
 
-#: includes/woocommerce.php:624
+#: includes/woocommerce.php:785
 msgid "3D model variant"
 msgstr ""
 
-#: includes/woocommerce.php:626
+#: includes/woocommerce.php:787
 msgid "The material variant of the 3D model that shows when shoppers choose this variation."
 msgstr ""
 
-#: softicon-model-viewer.php:194
+#: softicon-model-viewer.php:264
 #: build/index.js:1
 msgid "Video tutorial"
 msgstr ""
 
-#: softicon-model-viewer.php:199
+#: softicon-model-viewer.php:269
 msgid "Support website"
 msgstr ""
 
-#: softicon-model-viewer.php:204
+#: softicon-model-viewer.php:274
 msgid "Email support"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:341
+#: vendor/fs-lite/fs-lite.php:325
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:357
+#: vendor/fs-lite/fs-lite.php:341
 msgid "This link has expired. Please opt in again from the Plugins page."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:454
-#: vendor/fs-lite/fs-lite.php:523
+#: vendor/fs-lite/fs-lite.php:438
+#: vendor/fs-lite/fs-lite.php:507
 msgid "Could not reach Freemius. Please try again."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:466
+#: vendor/fs-lite/fs-lite.php:450
 msgid "Opt Out"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:468
+#: vendor/fs-lite/fs-lite.php:452
 msgid "Opt In"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:477
+#: vendor/fs-lite/fs-lite.php:461
 msgid "I no longer need the plugin"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:478
+#: vendor/fs-lite/fs-lite.php:462
 msgid "I found a better plugin"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:478
+#: vendor/fs-lite/fs-lite.php:462
 msgid "Which plugin?"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:479
+#: vendor/fs-lite/fs-lite.php:463
 msgid "I only needed it for a short time"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:480
+#: vendor/fs-lite/fs-lite.php:464
 msgid "It is not working"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:480
+#: vendor/fs-lite/fs-lite.php:464
 msgid "What did not work? We would like to fix it."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:481
+#: vendor/fs-lite/fs-lite.php:465
 msgid "I need a feature it does not have"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:481
+#: vendor/fs-lite/fs-lite.php:465
 msgid "Which feature?"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:482
+#: vendor/fs-lite/fs-lite.php:466
 msgid "It broke my site"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:483
+#: vendor/fs-lite/fs-lite.php:467
 msgid "It is a temporary deactivation, I am fixing something"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:484
+#: vendor/fs-lite/fs-lite.php:468
 msgid "Other"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:484
+#: vendor/fs-lite/fs-lite.php:468
 msgid "Please tell us more"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:522
+#: vendor/fs-lite/fs-lite.php:506
 msgid "Stop sending usage data to Softicon through Freemius? You can opt in again at any time."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:526
+#: vendor/fs-lite/fs-lite.php:510
 msgid "Quick question before you go"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:527
+#: vendor/fs-lite/fs-lite.php:511
 msgid "Why are you deactivating Softicon Model Viewer? Your answer helps us make it better."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:529
+#: vendor/fs-lite/fs-lite.php:513
 msgid "Only your answer and an anonymous site ID are sent, when the plugin is deleted. No name or email unless you opted in before."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:530
+#: vendor/fs-lite/fs-lite.php:514
 msgid "Skip & Deactivate"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:532
+#: vendor/fs-lite/fs-lite.php:516
 msgid "Submit & Deactivate"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:550
+#: vendor/fs-lite/fs-lite.php:534
 msgid "Never miss an important update"
 msgstr ""
 
 #. translators: %s: the admin's first name or user name
-#: vendor/fs-lite/fs-lite.php:552
+#: vendor/fs-lite/fs-lite.php:536
 #, php-format
 msgid "Hi %s! Opt in to get emails about security fixes and new features, and to share some basic site data with Softicon through Freemius. It helps us make Model Viewer better. If you skip, the plugin works just the same."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:553
+#: vendor/fs-lite/fs-lite.php:537
 msgid "What is shared"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:555
+#: vendor/fs-lite/fs-lite.php:539
 msgid "Your profile"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:555
+#: vendor/fs-lite/fs-lite.php:539
 msgid "Name and email address"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:556
+#: vendor/fs-lite/fs-lite.php:540
 msgid "Your site"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:556
+#: vendor/fs-lite/fs-lite.php:540
 msgid "Site address, title and language, WordPress and PHP versions"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:557
+#: vendor/fs-lite/fs-lite.php:541
 msgid "Plugin events"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:557
+#: vendor/fs-lite/fs-lite.php:541
 msgid "Model Viewer version, activation, deactivation and uninstall"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:559
+#: vendor/fs-lite/fs-lite.php:543
 msgid "Nothing about your posts, visitors, other plugins or themes. You can opt out at any time from the Plugins page."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:560
+#: vendor/fs-lite/fs-lite.php:544
 msgid "Freemius privacy policy"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:564
+#: vendor/fs-lite/fs-lite.php:548
 msgid "Allow & Continue"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:564
+#: vendor/fs-lite/fs-lite.php:548
 msgid "Connecting…"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:564
-#: vendor/fs-lite/fs-lite.php:584
+#: vendor/fs-lite/fs-lite.php:548
+#: vendor/fs-lite/fs-lite.php:568
 msgid "Could not reach Freemius right now. Please try again later."
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:565
+#: vendor/fs-lite/fs-lite.php:549
 msgid "Skip"
 msgstr ""
 
-#: vendor/fs-lite/fs-lite.php:577
+#: vendor/fs-lite/fs-lite.php:561
 msgid "Thank you! You will now hear about important Model Viewer updates."
 msgstr ""
 
 #. translators: %s: email address
-#: vendor/fs-lite/fs-lite.php:581
+#: vendor/fs-lite/fs-lite.php:565
 #, php-format
 msgid "Almost done: please open the email we sent to %s and click the link to confirm."
 msgstr ""
@@ -1052,6 +1121,26 @@ msgid "Classic"
 msgstr ""
 
 #: build/index.js:1
+msgid "Centimetres (cm)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Millimetres (mm)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Metres (m)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inches (in)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Feet and inches (5′ 11″)"
+msgstr ""
+
+#: build/index.js:1
 msgid "Get support"
 msgstr ""
 
@@ -1059,268 +1148,441 @@ msgstr ""
 msgid "More plugins"
 msgstr ""
 
-#: build/index.js:1
+#. translators: %s: a file size in kilobytes
+#: build/index.js:2
+#: build/woocommerce/admin.js:2
+#, js-format
+msgid "%s KB"
+msgstr ""
+
+#. translators: %s: a file size in megabytes
+#: build/index.js:3
+#: build/woocommerce/admin.js:3
+#, js-format
+msgid "%s MB"
+msgstr ""
+
+#: build/index.js:3
+#: build/woocommerce/admin.js:3
+msgid "Choose an STL, OBJ or FBX file."
+msgstr ""
+
+#: build/index.js:3
+#: build/woocommerce/admin.js:3
+msgid "Choose one model at a time. For an OBJ, choose its .mtl file and texture images with it."
+msgstr ""
+
+#: build/index.js:3
+#: build/woocommerce/admin.js:3
+msgid "This file has no shapes to show."
+msgstr ""
+
+#: build/index.js:3
+#: build/woocommerce/admin.js:3
+msgid "This file could not be read. It may be damaged, or saved in a version this tool does not know."
+msgstr ""
+
+#: build/index.js:3
+#: build/woocommerce/admin.js:3
+msgid "The model could not be loaded. A model on another website may not allow it: upload it to the media library first."
+msgstr ""
+
+#: build/index.js:3
+#: build/woocommerce/admin.js:3
+msgid "This model is already compressed (Meshopt), so it cannot be made smaller here."
+msgstr ""
+
+#: build/index.js:3
+#: build/woocommerce/admin.js:3
+msgid "unknown error"
+msgstr ""
+
+#. translators: %s: the error message
+#: build/index.js:4
+#: build/woocommerce/admin.js:4
+#, js-format
+msgid "Something went wrong: %s"
+msgstr ""
+
+#: build/index.js:4
+#: build/woocommerce/admin.js:4
+msgid "Saving to the media library…"
+msgstr ""
+
+#: build/index.js:4
+#: build/woocommerce/admin.js:4
+msgid "Making it smaller…"
+msgstr ""
+
+#: build/index.js:4
+#: build/woocommerce/admin.js:4
+msgid "This model is already light: a new copy would save less than 10%, so the original stays."
+msgstr ""
+
+#. translators: 1: the size before, 2: the size after
+#: build/index.js:5
+#: build/woocommerce/admin.js:5
+#, js-format
+msgid "%1$s → %2$s. The smaller copy is now the model; the original stays in the media library."
+msgstr ""
+
+#: build/index.js:5
+#: build/woocommerce/admin.js:5
+msgid "Make it smaller"
+msgstr ""
+
+#: build/index.js:5
+#: build/woocommerce/admin.js:5
+msgid "Converting…"
+msgstr ""
+
+#. translators: 1: file name, 2: file size
+#: build/index.js:6
+#: build/woocommerce/admin.js:6
+#, js-format
+msgid "Done: %1$s (%2$s) is now the model."
+msgstr ""
+
+#: build/index.js:6
+#: build/woocommerce/admin.js:6
+msgid "It was very large, so it was taken as made in millimetres and scaled to its real size."
+msgstr ""
+
+#: build/index.js:6
+#: build/woocommerce/admin.js:6
+msgid "It was very large, so it was taken as made in centimetres and scaled to its real size."
+msgstr ""
+
+#. translators: %s: a list of file names
+#: build/index.js:8
+#: build/woocommerce/admin.js:8
+#, js-format
+msgid "Not among the chosen files, so left out: %s. Convert again with them chosen too."
+msgstr ""
+
+#: build/index.js:8
+#: build/woocommerce/admin.js:8
+msgid "Convert a file (STL, OBJ, FBX)"
+msgstr ""
+
+#: build/index.js:8
+msgid "Model file"
+msgstr ""
+
+#: build/index.js:8
+msgid "Make it smaller: a lighter copy (compressed shapes, textures up to 2048 px) that opens faster, also in AR; the original stays in the media library. Convert: use an STL, OBJ or FBX file you already have; for an OBJ, choose its .mtl file and texture images with it."
+msgstr ""
+
+#: build/index.js:8
 msgid "Alternative text"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Describe the model for people who cannot see it."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Shown while the model loads."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Replace poster"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Set poster"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Interaction"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Let visitors rotate and zoom"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Zoom"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Off: visitors can turn the model but not zoom in or out."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Move sideways (pan)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Right-drag or two fingers move the model. Off: it stays in the middle."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Rotate automatically"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Rotation speed"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Degrees a second."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Start rotating after"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Seconds, after the model loads or after a visitor lets go of it."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Full screen button"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Not on iPhone, where browsers do not allow it."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Show a hint to drag"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "View in your room (AR)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "The button appears on phones and tablets that support augmented reality."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "AR button text"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
+msgid "Wall: for paintings, mirrors, TVs, clocks and wall lights. Visitors hang it on their own wall, at its real size."
+msgstr ""
+
+#: build/index.js:8
 msgid "QR code on computers"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "On a computer the AR button opens a QR code. Visitors scan it, the page opens on their phone, and one tap places the model in their room."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Colors & materials"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Loading the model…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "This model has no material variants. Variants (such as colors or fabrics) are made in the 3D program the model comes from, and saved in the GLB file."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Starting variant"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "The colors or materials the model shows first."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "As saved in the model"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Show a button for each"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Visitors switch between the variants with buttons at the top of the model."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Animation"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "This model has no animations. Animations are made in the 3D program the model comes from, and saved in the GLB file."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "The animations saved in this model."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Play automatically"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Show a play/pause button"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Loop"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Off: the animation plays once, then stops."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "See animations in the video"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Points on the model"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Name the parts of your product. Visitors see a numbered point that turns with the model, and its text opens on click."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Now click on the model where the hotspot goes."
 msgstr ""
 
-#: build/index.js:1
-#: build/woocommerce/admin.js:1
+#: build/index.js:8
+#: build/woocommerce/admin.js:8
 msgid "Label"
 msgstr ""
 
-#: build/index.js:1
-#: build/woocommerce/admin.js:1
+#: build/index.js:8
+#: build/woocommerce/admin.js:8
 msgid "Text"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Shown when the point is clicked. Optional."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Off: only the numbers show, and the label opens with the text."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
+msgid "Show width, height and depth"
+msgstr ""
+
+#: build/index.js:8
+msgid "Lines along the model with its size on each. The sizes are read from the model, so it must be made at its real size, the same size AR places in a room."
+msgstr ""
+
+#: build/index.js:8
+msgid "Unit"
+msgstr ""
+
+#: build/index.js:8
+msgid "Show/hide button"
+msgstr ""
+
+#: build/index.js:8
+msgid "A ruler button on the model lets visitors hide the dimensions and show them again. Off: they always show."
+msgstr ""
+
+#: build/index.js:8
 msgid "Size"
 msgstr ""
 
-#: build/index.js:1
-msgid "Height"
-msgstr ""
-
-#: build/index.js:1
+#: build/index.js:8
 msgid "Lighting"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Light style"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
+msgid "Environment image"
+msgstr ""
+
+#: build/index.js:8
+msgid "A 360° HDR or panorama image that lights the model. Free ones: Poly Haven."
+msgstr ""
+
+#: build/index.js:8
+msgid "Set image"
+msgstr ""
+
+#: build/index.js:8
+msgid "Show it as the background"
+msgstr ""
+
+#: build/index.js:8
+msgid "Visitors see the image around the model, and it turns with the camera."
+msgstr ""
+
+#: build/index.js:8
+msgid "Ground height"
+msgstr ""
+
+#: build/index.js:8
+msgid "How high the camera was above the ground when the image was taken, for example 1.5m. The model then stands on the ground of the image. Leave empty for a background far away."
+msgstr ""
+
+#: build/index.js:8
 msgid "Brightness"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Shadow"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Camera"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "Starting angle"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:8
 msgid "For example: 30deg 75deg 105%. Leave empty for an automatic angle."
 msgstr ""
 
 #. translators: %d: the hotspot's number
-#: build/index.js:3
-#: build/woocommerce/admin.js:3
+#: build/index.js:10
+#: build/woocommerce/admin.js:10
 #, js-format
 msgid "Hotspot %d"
 msgstr ""
 
-#: build/index.js:3
+#: build/index.js:10
 msgid "Add caption"
 msgstr ""
 
-#: build/index.js:3
+#: build/index.js:10
 msgid "3D Model Viewer"
 msgstr ""
 
-#: build/index.js:3
+#: build/index.js:10
 msgid "Upload a GLB or glTF file, pick one from the media library, or add one from a URL."
 msgstr ""
 
-#: build/index.js:3
+#: build/index.js:10
 msgid "Watch the video tutorial"
 msgstr ""
 
-#: build/woocommerce/admin.js:1
+#: build/woocommerce/admin.js:8
 msgid "Choose a poster image"
 msgstr ""
 
-#: build/woocommerce/admin.js:1
+#: build/woocommerce/admin.js:8
 msgid "Choose a 3D model"
 msgstr ""
 
-#: build/woocommerce/admin.js:1
+#: build/woocommerce/admin.js:8
 msgid "Use this file"
 msgstr ""
 
-#: build/woocommerce/admin.js:1
+#: build/woocommerce/admin.js:8
 msgid "Text, shown when the point is clicked (optional)"
 msgstr ""
 
@@ -1397,4 +1659,14 @@ msgstr ""
 #: build/block.json
 msgctxt "block keyword"
 msgid "variants"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "dimensions"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "wall"
 msgstr ""

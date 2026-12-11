@@ -78,6 +78,10 @@ if ( ! empty( $attributes['ar'] ) ) {
 	$softicon_model_viewer_flags[]           = 'ar';
 	$softicon_model_viewer_attrs['ar-modes'] = 'webxr scene-viewer quick-look';
 	$softicon_model_viewer_attrs['ar-scale'] = 'fixed';
+	// paintings, mirrors and TVs go on a wall; only written when chosen, so older blocks print the same markup
+	if ( isset( $attributes['arPlacement'] ) && 'wall' === $attributes['arPlacement'] ) {
+		$softicon_model_viewer_attrs['ar-placement'] = 'wall';
+	}
 	if ( ! isset( $attributes['arQr'] ) || $attributes['arQr'] ) {
 		$softicon_model_viewer_qr = softicon_model_viewer_ar_qr_attr();
 	}

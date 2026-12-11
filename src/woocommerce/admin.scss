@@ -28,6 +28,16 @@
 	}
 }
 
+// "Make it smaller" and "Convert a file" under the model (src/utils/model-tools/ModelTools.js)
+#softicon_model_viewer_product_data .softicon-model-viewer-wc-tools {
+	padding: 0 20px 5px 162px;
+
+	.description {
+		display: block;
+		margin-top: 6px;
+	}
+}
+
 // the hotspot editor in the "3D model" tab: the model, Add hotspot and the list
 #softicon_model_viewer_product_data .softicon-model-viewer-wc-hotspots {
 	padding: 5px 20px 5px 162px;

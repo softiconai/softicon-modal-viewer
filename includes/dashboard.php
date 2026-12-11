@@ -624,7 +624,7 @@ function softicon_model_viewer_dashboard_welcome( $data, $card, $reviews ) {
 			</a>
 			<a class="smv-dash-video" href="<?php echo esc_url( SOFTICON_MODEL_VIEWER_WHATS_NEW ); ?>" target="_blank" rel="noopener noreferrer">
 				<span class="smv-dash-play" aria-hidden="true"></span>
-				<span><strong><?php esc_html_e( 'New in 1.6', 'softicon-model-viewer' ); ?> <em class="smv-dash-new"><?php esc_html_e( 'New', 'softicon-model-viewer' ); ?></em></strong> <?php esc_html_e( 'Animations, the product gallery, colors in 3D', 'softicon-model-viewer' ); ?></span>
+				<span><strong><?php esc_html_e( 'New in 1.6', 'softicon-model-viewer' ); ?></strong> <?php esc_html_e( 'Animations, the product gallery, colors in 3D', 'softicon-model-viewer' ); ?></span>
 			</a>
 		</nav>
 	</section>
@@ -703,9 +703,9 @@ function softicon_model_viewer_dashboard_welcome( $data, $card, $reviews ) {
  */
 function softicon_model_viewer_dashboard_help() {
 	$faq = array(
-		'models'    => array( __( 'Which files can I use?', 'softicon-model-viewer' ), __( 'GLB (one file, recommended) and glTF. Keep them small for fast pages, ideally under 5 MB. For iPhone and iPad, the viewer turns the GLB into the format AR needs by itself.', 'softicon-model-viewer' ) ),
+		'models'    => array( __( 'Which files can I use?', 'softicon-model-viewer' ), __( 'GLB (one file, recommended) and glTF. Have an STL, OBJ or FBX file? Click "Convert a file" in the block or the product\'s 3D model tab and it becomes a GLB. Keep models small for fast pages, ideally under 5 MB: "Make it smaller" compresses a heavy one. For iPhone and iPad, the viewer turns the GLB into the format AR needs by itself.', 'softicon-model-viewer' ) ),
 		'hotspots'  => array( __( 'How do hotspots work?', 'softicon-model-viewer' ), __( 'In the block, open Hotspots on the General tab; on a product, use the preview in its 3D model tab. Click "Add hotspot", then click on the model where it goes, and give it a label and an optional text. The point turns with the model and fades when it is behind it.', 'softicon-model-viewer' ) ),
-		'ar'        => array( __( 'Why is there no "View in your room" button on my computer?', 'softicon-model-viewer' ), __( 'Augmented reality needs a phone or tablet with a camera and AR support. On other devices the button stays hidden, and visitors can still turn and zoom the model.', 'softicon-model-viewer' ) ),
+		'ar'        => array( __( 'Why is there no "View in your room" button on my computer?', 'softicon-model-viewer' ), __( 'Augmented reality needs a phone or tablet with a camera and AR support. On a computer the button opens a QR code instead: visitors scan it and place the model with their phone. If you turned "QR code on computers" off, the button stays hidden there, and visitors can still turn and zoom the model.', 'softicon-model-viewer' ) ),
 		'shortcode' => array( __( 'Can I use it with the Classic Editor, Elementor or Divi?', 'softicon-model-viewer' ), __( 'Yes. Go to Model Viewer → All 3D Models, click "Add a 3D model", set it up in the block and publish it. The list shows its shortcode, such as [softicon_model_viewer id="123"]; paste it where the model should be. Change the model there later and every page with its shortcode shows the change.', 'softicon-model-viewer' ) ),
 		'woo'       => array( __( 'Where is the View in 3D button on my product?', 'softicon-model-viewer' ), __( 'It shows under the product images once the product has a model in its 3D model tab. Block themes get it below the product image gallery block, classic themes like Storefront below the gallery.', 'softicon-model-viewer' ) ),
 		'data'      => array( __( 'Does the plugin collect any data?', 'softicon-model-viewer' ), __( 'Nothing from your visitors. From you, only if you click "Allow & Continue" on the opt-in: your name and email, your site address, title and language, and the WordPress, PHP and plugin versions, through Freemius. You can opt out from the Plugins page at any time.', 'softicon-model-viewer' ) ),

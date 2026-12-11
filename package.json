@@ -1,6 +1,6 @@
 {
 	"name": "softicon-model-viewer",
-	"version": "1.7.0",
+	"version": "1.8.0",
 	"description": "Interactive 3D and AR model viewer block for the WordPress block editor",
 	"main": "build/index.js",
 	"private": true,
@@ -17,6 +17,11 @@
 		"@wordpress/scripts": "^27.9.0"
 	},
 	"dependencies": {
-		"qrcode-generator": "1.5.2"
+		"@gltf-transform/core": "4.5.1",
+		"@gltf-transform/extensions": "4.5.1",
+		"@gltf-transform/functions": "4.5.1",
+		"draco3d": "1.5.9",
+		"qrcode-generator": "1.5.2",
+		"three": "0.187.0"
 	}
 }

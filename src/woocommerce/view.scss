@@ -197,3 +197,8 @@
 .products .product:has(> .softicon-model-viewer-wc--shop) {
 	position: relative;
 }
+
+// a variation's own model: the product's hotspots are not on it
+model-viewer.is-variation-model .softicon-model-viewer__hotspot {
+	display: none;
+}
