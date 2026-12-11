@@ -169,3 +169,27 @@
 	font-weight: 700;
 }
 
+
+// a variation's own model: label, then the buttons, then the help, like WooCommerce's own variation fields
+.softicon-model-viewer-wc-media--variation {
+	> label {
+		display: block;
+		margin-bottom: 4px;
+	}
+
+	.softicon-model-viewer-wc-media__field {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.softicon-model-viewer-wc-media__preview:empty {
+		display: none;
+	}
+
+	> .description {
+		display: block;
+		margin-top: 4px;
+	}
+}
