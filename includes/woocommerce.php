@@ -769,6 +769,11 @@ function softicon_model_viewer_wc_variation_field( $loop, $variation_data, $vari
 		__( 'Optional. A different model for this choice, such as a bigger sofa. Shoppers see it in the same place when they pick it; otherwise the product\'s model shows.', 'softicon-model-viewer' ),
 		'form-row form-row-full softicon-model-viewer-wc-media--variation'
 	);
+	printf(
+		'<p class="form-row form-row-full softicon-model-viewer-wc-video"><a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a></p>',
+		esc_url( SOFTICON_MODEL_VIEWER_WHATS_NEW_18 . '&t=44s' ),
+		esc_html__( 'Watch how a variation\'s model works (1 min)', 'softicon-model-viewer' )
+	);
 
 	$parent   = wc_get_product( $variation->post_parent );
 	$model_id = $parent ? absint( $parent->get_meta( '_softicon_model_viewer_model' ) ) : 0;

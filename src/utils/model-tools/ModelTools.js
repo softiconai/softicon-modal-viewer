@@ -3,8 +3,9 @@
 // The heavy work loads only on a click, from the plugin's build folder: three.js for converting, glTF Transform and Draco for making smaller.
 import { __, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
-import { Button, FormFileUpload, Spinner } from '@wordpress/components';
+import { Button, ExternalLink, FormFileUpload, Spinner } from '@wordpress/components';
 import { createRoot, useEffect, useState } from '@wordpress/element';
+import { WHATS_NEW_18_URL } from '../options';
 import { fileBase, uploadModel } from './upload';
 import './model-tools.scss';
 
@@ -177,6 +178,8 @@ const ModelTools = ({ url, id, size, onSelect, convert = true, optimize = true, 
 		{busy && <p className='softicon-model-viewer-tools__status' role='status'><Spinner />{busy}</p>}
 
 		{!busy && result && <p className={'softicon-model-viewer-tools__result' + (result.error ? ' is-error' : '')} role={result.error ? 'alert' : 'status'}>{result.text}</p>}
+
+		{(convert || (optimize && url)) && <p className='softicon-model-viewer-tools__video'><ExternalLink href={WHATS_NEW_18_URL + '&t=14s'}>{__('Watch how it works (1 min)', 'softicon-model-viewer')}</ExternalLink></p>}
 	</div>;
 };
 

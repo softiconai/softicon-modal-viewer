@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { Button, ExternalLink, RangeControl, SelectControl, TextareaControl, TextControl } from '@wordpress/components';
 import { FieldHead, HelpCards, Panel, Reset, ToggleRow } from '../../../../vendor/softicon-tools/components/Panels';
-import { dimensionUnits, helpCards, WEBSITE_URL, WHATS_NEW_URL } from '../../../../utils/options';
+import { dimensionUnits, helpCards, WEBSITE_URL, WHATS_NEW_18_URL, WHATS_NEW_URL } from '../../../../utils/options';
 import ModelTools from '../../../../utils/model-tools/ModelTools';
 
 const General = ({ attributes, setAttributes, placing, setPlacing, animations, variants }) => {
@@ -86,6 +86,7 @@ const General = ({ attributes, setAttributes, placing, setPlacing, animations, v
 					{ label: __('The floor or a table', 'softicon-model-viewer'), value: 'floor' },
 					{ label: __('A wall', 'softicon-model-viewer'), value: 'wall' }
 				]} __next40pxDefaultSize __nextHasNoMarginBottom />
+				<p className='softicon-model-viewer__note'><ExternalLink href={WHATS_NEW_18_URL + '&t=24s'}>{__('See it in the video', 'softicon-model-viewer')}</ExternalLink></p>
 			</div>}
 
 			{ar && <ToggleRow label={__('QR code on computers', 'softicon-model-viewer')} tip={__('On a computer the AR button opens a QR code. Visitors scan it, the page opens on their phone, and one tap places the model in their room.', 'softicon-model-viewer')} checked={arQr} onChange={set('arQr')} />}

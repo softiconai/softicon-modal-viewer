@@ -19,6 +19,9 @@ export const TUTORIAL_URL = 'https://www.youtube.com/watch?v=9WtqRuBFUv8';
 // what's new in 1.6 (SOFTICON_MODEL_VIEWER_WHATS_NEW); its animation part starts at 4 s
 export const WHATS_NEW_URL = 'https://www.youtube.com/watch?v=d9PBiN0VYzI';
 
+// what's new in 1.8 (SOFTICON_MODEL_VIEWER_WHATS_NEW_18): convert at 14 s, wall at 24 s, make it smaller at 34 s, variations at 44 s
+export const WHATS_NEW_18_URL = 'https://www.youtube.com/watch?v=E50nTWUahYM';
+
 // our support website (SOFTICON_MODEL_VIEWER_WEBSITE in softicon-model-viewer.php)
 export const WEBSITE_URL = 'https://softiconai.com/';
 

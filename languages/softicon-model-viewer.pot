@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T14:23:24+00:00\n"
+"POT-Creation-Date: 2026-12-13T16:03:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-model-viewer\n"
@@ -397,7 +397,7 @@ msgid "Watch the tutorial"
 msgstr ""
 
 #: includes/dashboard.php:574
-#: includes/dashboard.php:715
+#: includes/dashboard.php:716
 msgid "WooCommerce tutorial"
 msgstr ""
 
@@ -442,11 +442,11 @@ msgid "Every step in 80 seconds"
 msgstr ""
 
 #: includes/dashboard.php:627
-msgid "New in 1.6"
+msgid "New in 1.8"
 msgstr ""
 
 #: includes/dashboard.php:627
-msgid "Animations, the product gallery, colors in 3D"
+msgid "Convert STL, OBJ and FBX, make models smaller"
 msgstr ""
 
 #: includes/dashboard.php:637
@@ -550,77 +550,86 @@ msgid "Nothing from your visitors. From you, only if you click \"Allow & Continu
 msgstr ""
 
 #: includes/dashboard.php:714
-msgid "What's new in 1.6"
+msgid "What's new in 1.8"
 msgstr ""
 
 #: includes/dashboard.php:714
-msgid "Animations, the product gallery, the shop button and colors in 3D, in 1 minute"
+msgid "Convert STL, OBJ and FBX, make models smaller, art on a wall, a model per variation, in 1 minute"
 msgstr ""
 
 #: includes/dashboard.php:715
+msgid "What's new in 1.6"
+msgstr ""
+
+#: includes/dashboard.php:715
+msgid "Animations, the product gallery, the shop button and colors in 3D, in 1 minute"
+msgstr ""
+
+#: includes/dashboard.php:716
 msgid "A model on a product, the gallery, the shop button and colors, in 2 minutes"
 msgstr ""
 
-#: includes/dashboard.php:716
+#: includes/dashboard.php:717
 msgid "Setup tutorial"
 msgstr ""
 
-#: includes/dashboard.php:716
+#: includes/dashboard.php:717
 msgid "Install, a product, a page: every step in 80 seconds"
 msgstr ""
 
-#: includes/dashboard.php:717
+#: includes/dashboard.php:718
 msgid "3D and AR for WooCommerce"
 msgstr ""
 
-#: includes/dashboard.php:717
+#: includes/dashboard.php:718
 msgid "What your shoppers see, in 30 seconds"
 msgstr ""
 
-#: includes/dashboard.php:722
+#: includes/dashboard.php:723
 msgid "Video tutorials"
 msgstr ""
 
-#: includes/dashboard.php:729
+#: includes/dashboard.php:730
 msgid "Questions and answers"
 msgstr ""
 
-#: includes/dashboard.php:741
+#: includes/dashboard.php:742
 msgid "Need help?"
 msgstr ""
 
-#: includes/dashboard.php:742
+#: includes/dashboard.php:743
 msgid "Ask in the support forum and we reply there, so the answer helps others too. Guides and more help are on our website, and for anything you would rather not post in public, email us."
 msgstr ""
 
-#: includes/dashboard.php:744
+#: includes/dashboard.php:745
 msgid "Open the support forum"
 msgstr ""
 
-#: includes/dashboard.php:745
+#: includes/dashboard.php:746
 msgid "Visit our website"
-msgstr ""
-
-#: includes/dashboard.php:747
-#: build/index.js:8
-msgid "Website:"
 msgstr ""
 
 #: includes/dashboard.php:748
 #: build/index.js:8
+msgid "Website:"
+msgstr ""
+
+#: includes/dashboard.php:749
+#: build/index.js:8
 msgid "Email:"
 msgstr ""
 
-#: includes/dashboard.php:750
+#: includes/dashboard.php:751
 msgid "Like the plugin?"
 msgstr ""
 
-#: includes/dashboard.php:751
+#: includes/dashboard.php:752
 msgid "A review on WordPress.org helps other people find it."
 msgstr ""
 
-#: includes/dashboard.php:752
+#: includes/dashboard.php:753
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Rate Model Viewer"
 msgstr ""
 
@@ -905,28 +914,33 @@ msgstr ""
 msgid "Optional. A different model for this choice, such as a bigger sofa. Shoppers see it in the same place when they pick it; otherwise the product's model shows."
 msgstr ""
 
-#: includes/woocommerce.php:780
-msgid "Automatic (a variant named like the option)"
+#: includes/woocommerce.php:775
+msgid "Watch how a variation's model works (1 min)"
 msgstr ""
 
 #: includes/woocommerce.php:785
+msgid "Automatic (a variant named like the option)"
+msgstr ""
+
+#: includes/woocommerce.php:790
 msgid "3D model variant"
 msgstr ""
 
-#: includes/woocommerce.php:787
+#: includes/woocommerce.php:792
 msgid "The material variant of the 3D model that shows when shoppers choose this variation."
 msgstr ""
 
-#: softicon-model-viewer.php:264
+#: softicon-model-viewer.php:267
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Video tutorial"
 msgstr ""
 
-#: softicon-model-viewer.php:269
+#: softicon-model-viewer.php:272
 msgid "Support website"
 msgstr ""
 
-#: softicon-model-viewer.php:274
+#: softicon-model-viewer.php:277
 msgid "Email support"
 msgstr ""
 
@@ -1105,46 +1119,57 @@ msgid "(opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "General"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Style"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Soft studio"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Classic"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Centimetres (cm)"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Millimetres (mm)"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Metres (m)"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Inches (in)"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Feet and inches (5′ 11″)"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "Get support"
 msgstr ""
 
 #: build/index.js:1
+#: build/woocommerce/admin.js:1
 msgid "More plugins"
 msgstr ""
 
@@ -1266,6 +1291,11 @@ msgid "Convert a file (STL, OBJ, FBX)"
 msgstr ""
 
 #: build/index.js:8
+#: build/woocommerce/admin.js:8
+msgid "Watch how it works (1 min)"
+msgstr ""
+
+#: build/index.js:8
 msgid "Model file"
 msgstr ""
 
@@ -1363,6 +1393,10 @@ msgstr ""
 
 #: build/index.js:8
 msgid "Wall: for paintings, mirrors, TVs, clocks and wall lights. Visitors hang it on their own wall, at its real size."
+msgstr ""
+
+#: build/index.js:8
+msgid "See it in the video"
 msgstr ""
 
 #: build/index.js:8

@@ -60,6 +60,9 @@ const SOFTICON_MODEL_VIEWER_TUTORIAL = 'https://www.youtube.com/watch?v=9WtqRuBF
 // What's new in 1.6 (animations, product gallery, shop button, colors in 3D), linked from the dashboard.
 const SOFTICON_MODEL_VIEWER_WHATS_NEW = 'https://www.youtube.com/watch?v=d9PBiN0VYzI';
 
+// What's new in 1.8 (convert STL/OBJ/FBX, make it smaller, wall AR, variation models), linked from the dashboard and the variation field.
+const SOFTICON_MODEL_VIEWER_WHATS_NEW_18 = 'https://www.youtube.com/watch?v=E50nTWUahYM';
+
 // The WooCommerce tutorial (model, gallery, shop button, colors), linked from the product screen, the 3D models settings and the dashboard.
 const SOFTICON_MODEL_VIEWER_WC_TUTORIAL = 'https://www.youtube.com/watch?v=omqFTzv25oU';
 

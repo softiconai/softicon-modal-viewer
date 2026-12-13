@@ -24,11 +24,11 @@ Softicon 3D Model Viewer adds one block, **3D Model Viewer**, to the WordPress e
 
 It is perfect for furniture, lighting, decor, fashion, art, products and anything people want to look at from every side. For the Classic Editor and page builders like Elementor, every saved model also has a shortcode.
 
-**New in 1.8:** use STL, OBJ and FBX files (the editor turns them into a GLB), make heavy models smaller in one click, hang paintings and mirrors on a wall in AR, give each product variation its own model, show the model's dimensions, and light it with your own environment image.
+**New in 1.8:** use STL, OBJ and FBX files (the editor turns them into a GLB), make heavy models smaller in one click, hang paintings and mirrors on a wall in AR, give each product variation its own model, show the model's dimensions, and light it with your own environment image. See them in one minute:
 
-**New in 1.6:** animations, the model in the product gallery, a 3D button on shop pages, and colors that follow the variation. See them in one minute:
+https://www.youtube.com/watch?v=E50nTWUahYM
 
-https://www.youtube.com/watch?v=d9PBiN0VYzI
+**New in 1.6:** animations, the model in the product gallery, a 3D button on shop pages, and colors that follow the variation ([1-minute video](https://www.youtube.com/watch?v=d9PBiN0VYzI)).
 
 = Everything in one block =
 
@@ -81,7 +81,7 @@ See every step in about 80 seconds: installing the plugin, adding a 3D model to 
 
 https://www.youtube.com/watch?v=9WtqRuBFUv8
 
-For the product gallery, the shop button and colors in 3D, watch the [WooCommerce tutorial](https://www.youtube.com/watch?v=omqFTzv25oU) (2 minutes). For everything new in 1.6, the [what's new video](https://www.youtube.com/watch?v=d9PBiN0VYzI) (1 minute).
+For the product gallery, the shop button and colors in 3D, watch the [WooCommerce tutorial](https://www.youtube.com/watch?v=omqFTzv25oU) (2 minutes). For everything new in 1.8, the [what's new in 1.8 video](https://www.youtube.com/watch?v=E50nTWUahYM) (1 minute); for 1.6, the [what's new in 1.6 video](https://www.youtube.com/watch?v=d9PBiN0VYzI).
 
 = Privacy =
 
@@ -96,7 +96,7 @@ Need help, found a bug, or have an idea for a new feature? We are happy to help.
 * **Website:** [softiconai.com](https://softiconai.com/)
 * **Email:** softiconai@gmail.com
 * **Forum:** open a topic in the [support forum](https://wordpress.org/support/plugin/softicon-model-viewer/).
-* **Video tutorials:** [setup](https://www.youtube.com/watch?v=9WtqRuBFUv8), [WooCommerce](https://www.youtube.com/watch?v=omqFTzv25oU) and [what's new in 1.6](https://www.youtube.com/watch?v=d9PBiN0VYzI) on YouTube
+* **Video tutorials:** [setup](https://www.youtube.com/watch?v=9WtqRuBFUv8), [WooCommerce](https://www.youtube.com/watch?v=omqFTzv25oU) [what's new in 1.8](https://www.youtube.com/watch?v=E50nTWUahYM) and [what's new in 1.6](https://www.youtube.com/watch?v=d9PBiN0VYzI) on YouTube
 
 To help us answer faster, please include your WordPress version, your theme, and a link to the page (or the model file).
 
